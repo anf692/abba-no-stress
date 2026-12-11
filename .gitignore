@@ -1,0 +1,38 @@
+# --- Dossiers et fichiers de référence (dossier d'intégration) ---
+/01-ecrans/
+/02-maquette-source/
+/03-assets/
+/04-design-tokens/
+/05-donnees-mock/
+/06-contrat-api/
+/07-regles/
+/LANCER-DANS-VSCODE.cmd
+/PROMPT-INTEGRATION-REACT.md
+/README.md
+
+# --- Dépendances et build (projet Vite / React) ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# --- Variables d'environnement (garder seulement .env.example) ---
+.env
+.env.*
+!.env.example
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Éditeurs et système ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
