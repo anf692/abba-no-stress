@@ -1,0 +1,114 @@
+/* AgendaPage.module.css — Liste des événements (valeurs de la maquette). */
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.side {
+  display: flex;
+  flex: 0 1 410px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.new {
+  padding: 0 20px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  list-style: none;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 22px;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Événement ouvert dans le formulaire : contour jaune */
+.event[aria-current='true'] {
+  border: 2px solid var(--color-accent);
+}
+
+.dateBox {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--field);
+  line-height: 1.1;
+}
+
+.day {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.month {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.venue {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.featured,
+.draft {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.featured {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.draft {
+  background: var(--field);
+}
+
+@media (max-width: 760px) {
+  .side {
+    flex-basis: 100%;
+  }
+}

@@ -33,7 +33,7 @@ export function LanguageProvider({ children }) {
   function pick(translated) {
     return translated?.[lang] || translated?.fr || ''
   }
-
+  
   return (
     <LanguageContext.Provider value={{ lang, setLang, t, pick }}>{children}</LanguageContext.Provider>
   )

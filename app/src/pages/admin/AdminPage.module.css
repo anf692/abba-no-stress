@@ -1,0 +1,65 @@
+/* AdminPage.module.css — Pièces communes aux écrans du back-office :
+   panneaux en verre, titres de panneau, messages « vide », boutons d'action. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelTitle {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Lien texte jaune (ex. « Tout voir ») */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 16px 4px;
+  color: var(--text-muted);
+}
+
+/* Rangée de boutons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Bouton du back-office : 48 px de haut, coins de 16 px (maquette) */
+.adminButton {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+
+/* Petit texte d'aide sous un champ */
+.hint {
+  font-size: 13px;
+  color: var(--text-muted);
+}

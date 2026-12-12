@@ -20,6 +20,14 @@ export function AuthProvider({ children }) {
       .finally(() => setIsChecking(false))
   }, [])
 
+  // Session expirée (une réponse 401, voir api/client.js) : on oublie l'utilisateur,
+  // ProtectedRoute renvoie alors à la page de connexion
+  useEffect(() => {
+    const forget = () => setUser(null)
+    window.addEventListener('session-expired', forget)
+    return () => window.removeEventListener('session-expired', forget)
+  }, [])
+
   async function login(username, password) {
     const currentUser = await authService.login(username, password)
     setUser(currentUser)
@@ -33,13 +41,8 @@ export function AuthProvider({ children }) {
     }
   }
 
-  // Session expirée (réponse 401) : on oublie l'utilisateur, ProtectedRoute renvoie à la connexion
-  function forgetUser() {
-    setUser(null)
-  }
-
   return (
-    <AuthContext.Provider value={{ user, isChecking, login, logout, forgetUser }}>
+    <AuthContext.Provider value={{ user, isChecking, login, logout }}>
       {children}
     </AuthContext.Provider>
   )

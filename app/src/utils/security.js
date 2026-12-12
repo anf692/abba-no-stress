@@ -53,3 +53,26 @@ export function mailtoUrl(email) {
   const address = String(email ?? '').trim()
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address) ? `mailto:${address}` : null
 }
+
+// Plateforme d'une vidéo d'après son lien (https seulement) :
+// "youtube", "tiktok", "instagram", "facebook", "snapchat", ou null si le site n'est pas reconnu
+const VIDEO_SITES = {
+  youtube: ['youtube.com', 'youtu.be'],
+  tiktok: ['tiktok.com'],
+  instagram: ['instagram.com'],
+  facebook: ['facebook.com', 'fb.watch'],
+  snapchat: ['snapchat.com'],
+}
+
+export function videoPlatform(url) {
+  try {
+    const { protocol, hostname } = new URL(String(url ?? '').trim())
+    if (protocol !== 'https:') return null
+    // "www.youtube.com" et "m.youtube.com" comptent comme "youtube.com"
+    const matches = (site) => hostname === site || hostname.endsWith(`.${site}`)
+    const found = Object.entries(VIDEO_SITES).find(([, sites]) => sites.some(matches))
+    return found ? found[0] : null
+  } catch {
+    return null
+  }
+}

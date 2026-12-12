@@ -1,0 +1,28 @@
+/* Toast.module.css — Message flottant en bas à droite de l'écran. */
+
+.zone {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+}
+
+.toast {
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-weight: 500;
+  animation: toastIn var(--duration-fast) var(--ease-out);
+}
+
+/* Erreur : un liseré rouge pour la distinguer d'une confirmation */
+.error {
+  border-left: 4px solid var(--color-red);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

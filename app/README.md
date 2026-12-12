@@ -56,7 +56,8 @@ src/
 ├── config/env.js            Lit VITE_USE_MOCKS et VITE_API_URL
 ├── api/
 │   ├── endpoints.js         Tous les chemins de l'API
-│   ├── client.js            Choisit le faux serveur ou la vraie API (seul fichier qui lit VITE_USE_MOCKS)
+│   ├── client.js            Choisit le faux serveur ou la vraie API (seul fichier qui lit VITE_USE_MOCKS) ;
+│   │                        une réponse 401 déconnecte le back-office
 │   ├── httpClient.js        Vraie API : JSON, cookies, CSRF, délai de 15 s, erreurs { status, message, fieldErrors }
 │   ├── mockClient.js        Faux serveur : mêmes fonctions, attente de 300 à 600 ms
 │   ├── mockData.js          Données d'exemple copiées en mémoire (modifiables pendant la visite)
@@ -81,13 +82,21 @@ src/
 ├── i18n/                    fr.json, en.json : textes de l'interface
 ├── components/
 │   ├── ui/                  Button, IconButton, Icon, SegmentedControl, Loader, ErrorState,
-│   │                        SectionHeading, ImagePlaceholder, Field
-│   └── layout/              PublicLayout, Navbar, MobileMenu, Footer, navLinks.js
+│   │                        SectionHeading, ImagePlaceholder, Field,
+│   │                        Toggle (interrupteur), Toast (message en bas à droite), SubjectTag
+│   └── layout/              Site : PublicLayout, Navbar, MobileMenu, Footer, navLinks.js
+│                            Back-office : AdminLayout, AdminSidebar, AdminHeader
+├── routes/ProtectedRoute.jsx  Renvoie vers /admin/login si personne n'est connecté
 ├── sections/                Une section de la page d'accueil par dossier :
 │                            Hero, Marquee, Agenda, Profile, Services, Videos, Gallery, Partners, Contact
 ├── pages/                   HomePage (assemble les sections), NotFoundPage
+│   └── admin/               Un écran du back-office par page :
+│                            LoginPage, DashboardPage (+ LatestRequests, SiteSections),
+│                            RequestsPage (+ RequestDetail), AgendaPage (+ EventForm, PosterPicker,
+│                            eventFormValues.js), MediaPage (+ VideosTab, PhotosTab, PartnersTab),
+│                            ContentPage (+ ContentForm), AdminPage.module.css (styles partagés)
 ├── utils/
-│   ├── security.js          safeUrl(), whatsappUrl(), youtubeEmbedUrl(), mailtoUrl()
+│   ├── security.js          safeUrl(), whatsappUrl(), youtubeEmbedUrl(), mailtoUrl(), videoPlatform()
 │   ├── format.js            Dates et heures (Dakar), prix en F CFA, numéros de téléphone
 │   └── storage.js           Mémorise le thème et la langue
 └── styles/                  tokens.css (variables de design), global.css,
@@ -104,7 +113,11 @@ Le chemin d'une donnée : **composant → hook → service → client → faux s
 
 ### Tester le back-office en mode mock
 
-Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vide. La connexion est oubliée au rechargement de la page.
+Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vide. La connexion est oubliée au rechargement de la page : dans le back-office, on navigue donc avec les liens de l'application (`Link`), jamais avec un lien classique qui rechargerait la page.
+
+Écrans : **Accueil** (chiffres clés, dernières demandes, actions rapides, sections du site à afficher ou masquer), **Demandes** (filtres, détail, réponse WhatsApp ou e-mail, marquer comme traitée), **Agenda** (créer, modifier, supprimer un événement, changer l'affiche), **Médias** (vidéos par lien, photos, logos partenaires), **Contenus du site** (textes FR/EN, contacts, réseaux sociaux).
+
+En mode mock, les changements durent jusqu'au rechargement, et les images envoyées ne sont pas gardées.
 
 ## Avancement
 
@@ -113,6 +126,6 @@ Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vid
 - [x] Phase 3 — Fondations (contextes, composants, navigation)
 - [x] Phase 4 — Site public
 - [x] Phase 5 — Mouvement
-- [ ] Phase 6 — Back-office
+- [x] Phase 6 — Back-office
 - [ ] Phase 7 — Validation et sécurité
 - [ ] Phase 8 — Finition

@@ -31,9 +31,10 @@
   font-size: 13px;
 }
 
-/* Menu mobile */
+/* Menu mobile et onglets du back-office */
 .md {
   min-width: 52px;
   height: 40px;
+  padding: 0 16px;
   font-size: 14px;
 }

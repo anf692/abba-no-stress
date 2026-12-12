@@ -37,6 +37,14 @@
   font-weight: 500;
 }
 
+/* Bouton à bordure (back-office : « Répondre par e-mail », « Supprimer »…) */
+.outline {
+  border: 1px solid var(--field-border);
+  background: transparent;
+  color: var(--fg);
+  font-weight: 500;
+}
+
 .md {
   min-height: 52px;
   padding: 0 26px;

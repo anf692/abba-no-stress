@@ -1,0 +1,106 @@
+/* RequestsPage.module.css — Filtres, liste des demandes (valeurs de la maquette). */
+
+/* ---------- Filtres par sujet ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* ---------- Liste (gauche) + détail (droite) ---------- */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.list {
+  display: flex;
+  flex: 0 1 420px;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 14px 14px 34px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover,
+.item[aria-current='true'] {
+  background: var(--field);
+}
+
+.itemTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.name {
+  position: relative;
+  font-weight: 600;
+}
+
+/* Point jaune : demande pas encore traitée */
+.dot {
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.date {
+  flex: none;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.summary {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .list {
+    flex-basis: 100%;
+  }
+}

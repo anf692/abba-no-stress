@@ -1,0 +1,44 @@
+/* AdminLayout.module.css — Mise en page du back-office (valeurs de la maquette). */
+
+.admin {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Formes décoratives ---------- */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sun {
+  top: -200px;
+  right: -160px;
+  width: 420px;
+  height: 420px;
+  background: var(--color-accent);
+  opacity: 0.9;
+}
+
+.circle {
+  top: -170px;
+  right: 220px;
+  width: 240px;
+  height: 240px;
+  background: var(--color-green);
+}
+
+/* ---------- Contenu à droite de la barre latérale ---------- */
+.main {
+  position: relative;
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 28px clamp(16px, 3vw, 40px) 48px;
+}

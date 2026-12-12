@@ -1,0 +1,67 @@
+/* RequestDetail.module.css — Panneau de détail d'une demande (valeurs de la maquette). */
+
+.detail {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.name {
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.summary {
+  color: var(--text-secondary);
+}
+
+/* Deux cases : Contact et Date souhaitée */
+.infos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--field);
+}
+
+.info dt {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.info dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-line;
+}

@@ -1,0 +1,31 @@
+/* SubjectTag.module.css — Couleurs des sujets (valeurs de la maquette du back-office). */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.event {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.collab {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+.press {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.other {
+  background: var(--field);
+  color: var(--fg);
+}

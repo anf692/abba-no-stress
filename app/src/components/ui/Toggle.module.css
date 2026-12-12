@@ -1,0 +1,49 @@
+/* Toggle.module.css — Interrupteur : zone cliquable d'au moins 56 × 44 px. */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--switch-off);
+  transition: background-color var(--duration-fast);
+}
+
+.thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.toggle[aria-checked='true'] .track {
+  background: var(--color-green);
+}
+
+.toggle[aria-checked='true'] .thumb {
+  transform: translateX(18px);
+}

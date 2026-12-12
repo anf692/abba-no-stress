@@ -1,0 +1,71 @@
+/* DashboardPage.module.css — Accueil du back-office (valeurs de la maquette). */
+
+/* ---------- 4 chiffres clés ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 24px;
+  color: var(--fg);
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.detail {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Deux colonnes : demandes (3/5) et actions + sections (2/5) ---------- */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.columns > :first-child {
+  flex: 3 1 0;
+}
+
+.side {
+  display: flex;
+  flex: 2 1 0;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Boutons d'actions rapides : pleine largeur, texte à gauche */
+.quick {
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+
+/* Écran étroit : les deux colonnes passent l'une sous l'autre */
+@media (max-width: 1100px) {
+  .columns > :first-child,
+  .side {
+    flex-basis: 100%;
+  }
+}

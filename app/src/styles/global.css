@@ -1,8 +1,14 @@
 /**
  * global.css — Styles de base communs à toute l'application.
  * Remise à zéro légère, polices, couleurs du <body>, focus visible et deux classes utilitaires.
- * Les couleurs viennent toutes de tokens.css : aucune valeur en dur ici.
+ * Les couleurs viennent de tokens.css (copié tel quel), sauf une seule ajoutée juste en dessous.
  */
+
+/* ---------- Couleur ajoutée (absente de tokens.css) ----------
+   Texte blanc sur les pastilles vertes et bleues, et rond des interrupteurs (valeur de la maquette). */
+:root {
+  --color-white: #FFFFFF;
+}
 
 /* ---------- Remise à zéro ---------- */
 *,

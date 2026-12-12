@@ -34,6 +34,11 @@
   resize: vertical;
 }
 
+/* Zone de texte courte (rows="2") : pas de hauteur minimale */
+.textarea[rows='2'] {
+  min-height: 0;
+}
+
 .error {
   font-size: 14px;
   color: var(--fg);

@@ -1,0 +1,98 @@
+/* EventForm.module.css — Formulaire d'un événement (valeurs de la maquette). */
+
+.form {
+  display: flex;
+  flex: 1 1 480px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 26px;
+  border-radius: var(--radius-xl);
+}
+
+/* ---------- Affiche ---------- */
+.poster {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.posterImage {
+  flex: none;
+  width: 96px;
+  border-radius: 12px;
+}
+
+.posterText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.posterTitle {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Libellé du champ fichier, présenté comme un bouton à bordure */
+.fileButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 16px;
+  border: 1px solid var(--field-border);
+  border-radius: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fileButton:hover {
+  background: var(--field);
+}
+
+/* Le libellé reçoit l'anneau de focus quand le champ caché est sélectionné au clavier */
+.fileButton:focus-within {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.busy {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* ---------- Champs sur plusieurs colonnes ---------- */
+.row,
+.prices {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.prices {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+/* ---------- Bas du formulaire : Supprimer à gauche, Enregistrer à droite ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.save {
+  margin-left: auto;
+}
