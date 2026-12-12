@@ -1,0 +1,51 @@
+/* Button.module.css — Bouton principal (jaune) et secondaire, en deux tailles. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease-out),
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+/* Léger soulèvement au survol */
+.button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.secondary {
+  background: var(--field);
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.md {
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: var(--radius-md);
+}
+
+.sm {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}

@@ -1,0 +1,67 @@
+/* MobileMenu.module.css — Panneau en verre posé sous la barre de navigation. */
+
+.panel {
+  position: absolute;
+  top: 68px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 22px 22px;
+  border-radius: var(--radius-lg);
+  animation: open 0.5s var(--ease-out) both;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.langRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.langLabel {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--field);
+}
+
+/* Si l'écran s'élargit alors que le menu est ouvert, on le cache */
+@media (min-width: 761px) {
+  .panel {
+    display: none;
+  }
+}

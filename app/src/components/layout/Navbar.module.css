@@ -1,0 +1,95 @@
+/* Navbar.module.css — Pilule en verre centrée (desktop), pleine largeur (mobile). */
+
+.nav {
+  position: sticky;
+  top: 16px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--radius-pill);
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 10px;
+}
+
+.logo {
+  width: auto;
+  height: 30px;
+  filter: var(--logo-filter);
+}
+
+.link {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--nav-link);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lang {
+  margin-left: 6px;
+}
+
+.contact {
+  margin-left: 4px;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    top: 0;
+    display: block;
+    padding: 10px 12px 0;
+  }
+
+  .bar {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 6px 6px 6px 16px;
+  }
+
+  .logoLink {
+    margin-right: 0;
+  }
+
+  .logo {
+    height: 26px;
+  }
+
+  .link {
+    display: none;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .controls .desktopOnly {
+    display: none;
+  }
+
+  .controls .mobileOnly {
+    display: flex;
+  }
+}

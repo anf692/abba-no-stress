@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "agenda": "Agenda",
+    "profile": "Profil",
+    "services": "Ce qu’il fait",
+    "videos": "Vidéos",
+    "gallery": "Galerie",
+    "partners": "Partenaires",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Langue",
+    "themeToLight": "Passer en mode clair",
+    "themeToDark": "Passer en mode sombre",
+    "label": "Navigation principale",
+    "skip": "Aller au contenu"
+  },
+  "hero": {
+    "book": "Réserver Abba",
+    "watch": "Voir ses vidéos"
+  },
+  "agenda": {
+    "kicker": "Prochaines dates",
+    "next": "Prochain spectacle",
+    "countdownLabel": "Temps restant avant le spectacle",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Min",
+    "seconds": "Sec",
+    "doors": "Portes et tapis rouge à {time}",
+    "dressCode": "Dress code : {value}",
+    "buy": "Acheter mon billet",
+    "organise": "Vous organisez un événement ? Réservez Abba",
+    "empty": "Aucune date annoncée pour le moment."
+  },
+  "profile": {
+    "kicker": "Profil",
+    "statUnknown": "—"
+  },
+  "services": {
+    "kicker": "Savoir-faire",
+    "title": "Ce qu’il fait"
+  },
+  "videos": {
+    "title": "Vidéos",
+    "follow": "Suivre Abba",
+    "play": "Lire la vidéo {title}"
+  },
+  "gallery": {
+    "title": "Galerie"
+  },
+  "partners": {
+    "title": "Partenaires"
+  },
+  "contact": {
+    "title": "Travaillons\nensemble.",
+    "text": "Choisissez l’objet de votre demande, l’équipe d’Abba vous répond.",
+    "subjectLabel": "Votre demande",
+    "subject": {
+      "event": "Événement",
+      "collab": "Collaboration",
+      "press": "Presse",
+      "other": "Autre"
+    },
+    "fullName": "Nom complet",
+    "reach": "Téléphone ou e-mail",
+    "message": "Message",
+    "placeholder": {
+      "event": "Date, lieu, type d’événement, nombre d’invités…",
+      "collab": "Marque, type de collaboration, objectif…",
+      "press": "Média, sujet, format, date souhaitée…",
+      "other": "Votre message…"
+    },
+    "send": "Envoyer ma demande",
+    "sending": "Envoi en cours…",
+    "sent": "Demande envoyée ✓ L’équipe d’Abba vous recontacte.",
+    "wait": "Merci de patienter {seconds} s avant un nouvel envoi."
+  },
+  "errors": {
+    "required": "Ce champ est obligatoire.",
+    "tooShort": "{min} caractères minimum.",
+    "tooLong": "{max} caractères maximum.",
+    "name": "Utilisez uniquement des lettres, des espaces, des apostrophes ou des tirets.",
+    "reach": "Saisissez un numéro de téléphone ou un e-mail valide.",
+    "url": "Saisissez un lien valide commençant par https://",
+    "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+    "generic": "Une erreur est survenue. Réessayez dans un instant.",
+    "tooMany": "Trop de tentatives. Réessayez plus tard."
+  },
+  "footer": {
+    "site": "Le site",
+    "follow": "Suivre Abba",
+    "contact": "Contact",
+    "top": "Haut de page"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "retry": "Réessayer"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée.",
+    "back": "Retour à l’accueil"
+  }
+}

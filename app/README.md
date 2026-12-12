@@ -51,8 +51,8 @@ Un dossier n'est créé que lorsqu'il sert. État actuel :
 
 ```
 src/
-├── main.jsx                 Démarre React
-├── App.jsx                  Page de contrôle temporaire (deviendra la liste des routes)
+├── main.jsx                 Démarre React (routeur, thème, langue)
+├── App.jsx                  Liste des routes
 ├── config/env.js            Lit VITE_USE_MOCKS et VITE_API_URL
 ├── api/
 │   ├── endpoints.js         Tous les chemins de l'API
@@ -71,7 +71,18 @@ src/
 │   ├── authService.js       login(), logout(), getCurrentUser()
 │   └── adminService.js      getDashboard(), getRequests(), updateRequestStatus()…
 ├── hooks/useApi.js          { data, isLoading, error, reload } pour un chargement
-├── utils/security.js        safeUrl() : refuse les liens dangereux
+├── contexts/
+│   ├── ThemeContext.jsx     Sombre / clair, posé sur <html data-theme>
+│   ├── LanguageContext.jsx  FR / EN : t('cle') pour l'interface, pick({ fr, en }) pour l'API
+│   └── AuthContext.jsx      Utilisateur connecté au back-office
+├── i18n/                    fr.json, en.json : textes de l'interface
+├── components/
+│   ├── ui/                  Button, IconButton, Icon, SegmentedControl, Loader, ErrorState
+│   └── layout/              PublicLayout, Navbar, MobileMenu, Footer, navLinks.js
+├── pages/                   HomePage, NotFoundPage
+├── utils/
+│   ├── security.js          safeUrl(), whatsappUrl(), mailtoUrl()
+│   └── storage.js           Mémorise le thème et la langue
 └── styles/                  tokens.css (variables de design), global.css
 ```
 
@@ -85,7 +96,7 @@ Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vid
 
 - [x] Phase 1 — Installation
 - [x] Phase 2 — Couche de données
-- [ ] Phase 3 — Fondations (contextes, composants, navigation)
+- [x] Phase 3 — Fondations (contextes, composants, navigation)
 - [ ] Phase 4 — Site public
 - [ ] Phase 5 — Mouvement
 - [ ] Phase 6 — Back-office

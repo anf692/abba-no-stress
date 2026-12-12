@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "agenda": "Shows",
+    "profile": "Profile",
+    "services": "What he does",
+    "videos": "Videos",
+    "gallery": "Gallery",
+    "partners": "Partners",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Language",
+    "themeToLight": "Switch to light mode",
+    "themeToDark": "Switch to dark mode",
+    "label": "Main navigation",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "book": "Book Abba",
+    "watch": "Watch his videos"
+  },
+  "agenda": {
+    "kicker": "Upcoming dates",
+    "next": "Next show",
+    "countdownLabel": "Time left before the show",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Min",
+    "seconds": "Sec",
+    "doors": "Doors and red carpet at {time}",
+    "dressCode": "Dress code: {value}",
+    "buy": "Get my ticket",
+    "organise": "Planning an event? Book Abba",
+    "empty": "No dates announced yet."
+  },
+  "profile": {
+    "kicker": "Profile",
+    "statUnknown": "—"
+  },
+  "services": {
+    "kicker": "Expertise",
+    "title": "What he does"
+  },
+  "videos": {
+    "title": "Videos",
+    "follow": "Follow Abba",
+    "play": "Play video {title}"
+  },
+  "gallery": {
+    "title": "Gallery"
+  },
+  "partners": {
+    "title": "Partners"
+  },
+  "contact": {
+    "title": "Let’s work\ntogether.",
+    "text": "Pick a topic and Abba’s team will get back to you.",
+    "subjectLabel": "Your request",
+    "subject": {
+      "event": "Event",
+      "collab": "Collaboration",
+      "press": "Press",
+      "other": "Other"
+    },
+    "fullName": "Full name",
+    "reach": "Phone or email",
+    "message": "Message",
+    "placeholder": {
+      "event": "Date, venue, event type, number of guests…",
+      "collab": "Brand, collaboration type, goal…",
+      "press": "Outlet, topic, format, preferred date…",
+      "other": "Your message…"
+    },
+    "send": "Send my request",
+    "sending": "Sending…",
+    "sent": "Request sent ✓ Abba’s team will get back to you.",
+    "wait": "Please wait {seconds}s before sending again."
+  },
+  "errors": {
+    "required": "This field is required.",
+    "tooShort": "At least {min} characters.",
+    "tooLong": "At most {max} characters.",
+    "name": "Use letters, spaces, apostrophes or hyphens only.",
+    "reach": "Enter a valid phone number or email.",
+    "url": "Enter a valid link starting with https://",
+    "network": "Connection failed. Check your network and try again.",
+    "generic": "Something went wrong. Please try again shortly.",
+    "tooMany": "Too many attempts. Please try later."
+  },
+  "footer": {
+    "site": "Site",
+    "follow": "Follow Abba",
+    "contact": "Contact",
+    "top": "Back to top"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Retry"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "back": "Back to home"
+  }
+}

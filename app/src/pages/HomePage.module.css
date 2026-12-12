@@ -1,0 +1,5 @@
+/* HomePage.module.css — Hauteur minimale tant que les sections ne sont pas là. */
+
+.main {
+  min-height: 70vh;
+}

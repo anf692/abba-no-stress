@@ -1,0 +1,127 @@
+/* Footer.module.css — Pied de page aux couleurs de la page (valeurs de la maquette). */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 96px var(--gutter) 0;
+}
+
+.intro {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 440px;
+}
+
+.logo {
+  align-self: flex-start;
+  width: auto;
+  height: 40px;
+  filter: var(--logo-filter);
+}
+
+.line {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.intro .cta {
+  align-self: flex-start;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 16px;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 72px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+}
+
+.title {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 18px;
+  color: var(--text-secondary);
+  transition: color 0.25s;
+}
+
+.link:hover {
+  color: var(--fg);
+  opacity: 1;
+}
+
+/* Grand nom sur une seule ligne, toute la largeur */
+.wordmark {
+  margin: 88px 0 0;
+  padding: 0 var(--gutter);
+  font-family: var(--font-display);
+  font-size: 12.4vw;
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.dot {
+  color: var(--color-accent);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: var(--container);
+  margin: 40px auto 0;
+  padding: 18px var(--gutter) 32px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+@media (max-width: 760px) {
+  .wordmark {
+    margin-top: 56px;
+    padding: 0 24px;
+  }
+}

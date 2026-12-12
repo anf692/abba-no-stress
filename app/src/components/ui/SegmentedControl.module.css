@@ -1,0 +1,39 @@
+/* SegmentedControl.module.css — Pilule à plusieurs boutons, l'actif en jaune. */
+
+.group {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+}
+
+.option {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--fg);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.option[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Barre de navigation desktop */
+.sm {
+  min-width: 44px;
+  height: 38px;
+  font-size: 13px;
+}
+
+/* Menu mobile */
+.md {
+  min-width: 52px;
+  height: 40px;
+  font-size: 14px;
+}

@@ -16,6 +16,8 @@ html {
   text-size-adjust: 100%;
   color-scheme: dark;
   scroll-behavior: smooth;
+  /* La barre de navigation collée en haut ne cache pas le début des sections */
+  scroll-padding-top: 96px;
 }
 
 /* Les contrôles natifs (barres de défilement, champs) suivent le thème clair */
@@ -91,6 +93,11 @@ button {
 
 a {
   color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.85;
 }
 
 /* ---------- Focus visible (navigation au clavier) ---------- */

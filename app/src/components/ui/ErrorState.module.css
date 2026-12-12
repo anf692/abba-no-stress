@@ -1,0 +1,15 @@
+/* ErrorState.module.css — Bloc d'erreur centré. */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.text {
+  max-width: 420px;
+  color: var(--text-secondary);
+}
