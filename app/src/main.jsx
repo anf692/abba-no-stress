@@ -1,8 +1,5 @@
-/**
- * main.jsx — Démarre l'application React.
- * Charge les polices hébergées avec le site, les styles globaux, puis affiche <App />.
- * En phase 3, on y ajoutera les fournisseurs (thème, langue, authentification, routeur).
- */
+// main.jsx — Démarre l'application React.
+// Charge les polices (hébergées avec le site), les styles globaux, puis affiche <App />.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 

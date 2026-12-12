@@ -1,0 +1,57 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "slug": "abba-show-le-tour-des-icones",
+      "title": "Abba Show",
+      "subtitle": {
+        "fr": "Le Tour des Icônes",
+        "en": "The Icons Tour"
+      },
+      "starts_at": "2026-12-19T18:00:00Z",
+      "doors_open_at": "2026-12-19T18:00:00Z",
+      "venue": "Grand Théâtre National Doudou Ndiaye Rose",
+      "city": "Dakar",
+      "dress_code": {
+        "fr": "Tenue tradi-moderne",
+        "en": "Modern traditional"
+      },
+      "ticket_url": "https://www.gnudem.com",
+      "booking_phones": [
+        "+221771683838",
+        "+221768222424"
+      ],
+      "prices": [
+        {
+          "label": {
+            "fr": "Simple",
+            "en": "Standard"
+          },
+          "amount": 10000,
+          "currency": "XOF"
+        },
+        {
+          "label": {
+            "fr": "VIP",
+            "en": "VIP"
+          },
+          "amount": 20000,
+          "currency": "XOF"
+        },
+        {
+          "label": {
+            "fr": "Prestige",
+            "en": "Prestige"
+          },
+          "amount": 50000,
+          "currency": "XOF"
+        }
+      ],
+      "poster": "/mock-media/affiche-abba-show.png",
+      "is_featured": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "count": 6,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "order": 1,
+      "name": "Partenaire 1",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "name": "Partenaire 2",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "name": "Partenaire 3",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 4,
+      "order": 4,
+      "name": "Partenaire 4",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 5,
+      "order": 5,
+      "name": "Partenaire 5",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 6,
+      "order": 6,
+      "name": "Partenaire 6",
+      "logo": null,
+      "url": null
+    }
+  ]
+}

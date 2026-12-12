@@ -47,32 +47,44 @@ Vite, React 18, React Router, CSS Modules. Polices Bricolage Grotesque et Inter 
 
 ## Arborescence
 
+Un dossier n'est créé que lorsqu'il sert. État actuel :
+
 ```
 src/
-├── main.jsx         Démarre React
-├── App.jsx          Déclare les routes
-├── config/          Lecture des variables d'environnement
-├── api/             Clients HTTP (réel et mock) et liste des endpoints
-├── mocks/           Données d'exemple au format de l'API
-├── services/        Une fonction par action (récupérer, envoyer…)
-├── mappers/         Transforment les réponses de l'API pour l'interface
-├── hooks/           Logique réutilisable (chargement, compte à rebours…)
-├── contexts/        Thème, langue, utilisateur connecté
-├── i18n/            Textes de l'interface en FR et EN
-├── utils/           Validation, sécurité, formatage, stockage local
-├── styles/          tokens.css (variables de design), global.css
-├── components/      Briques d'interface (ui/) et mise en page (layout/)
-├── sections/        Une section de la page d'accueil par dossier
-├── pages/           Pages du site et du back-office
-└── routes/          Protection des routes du back-office
+├── main.jsx                 Démarre React
+├── App.jsx                  Page de contrôle temporaire (deviendra la liste des routes)
+├── config/env.js            Lit VITE_USE_MOCKS et VITE_API_URL
+├── api/
+│   ├── endpoints.js         Tous les chemins de l'API
+│   ├── client.js            Choisit le faux serveur ou la vraie API (seul fichier qui lit VITE_USE_MOCKS)
+│   ├── httpClient.js        Vraie API : JSON, cookies, CSRF, délai de 15 s, erreurs { status, message, fieldErrors }
+│   ├── mockClient.js        Faux serveur : mêmes fonctions, attente de 300 à 600 ms
+│   ├── mockData.js          Données d'exemple copiées en mémoire (modifiables pendant la visite)
+│   └── mockRoutes.js        Réponses du faux serveur, route par route
+├── mocks/                   Fichiers JSON d'exemple (public/, admin/, erreurs/)
+├── mappers/
+│   ├── helpers.js           Vérifie chaque valeur reçue (texte, liste, nombre, image)
+│   ├── publicMappers.js     Réponses du site public → objets pour l'interface
+│   └── adminMappers.js      Réponses du back-office → interface, et formulaires → API
+├── services/
+│   ├── publicService.js     getSite(), getUpcomingEvents(), sendContactRequest()…
+│   ├── authService.js       login(), logout(), getCurrentUser()
+│   └── adminService.js      getDashboard(), getRequests(), updateRequestStatus()…
+├── hooks/useApi.js          { data, isLoading, error, reload } pour un chargement
+├── utils/security.js        safeUrl() : refuse les liens dangereux
+└── styles/                  tokens.css (variables de design), global.css
 ```
 
-Le chemin d'une donnée : **composant → hook → service → client API → mock ou Django**. Un composant n'appelle jamais `fetch` directement.
+Le chemin d'une donnée : **composant → hook → service → client → faux serveur ou Django**. Un composant n'appelle jamais `fetch` directement.
+
+### Tester le back-office en mode mock
+
+Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vide. La connexion est oubliée au rechargement de la page.
 
 ## Avancement
 
 - [x] Phase 1 — Installation
-- [ ] Phase 2 — Couche de données
+- [x] Phase 2 — Couche de données
 - [ ] Phase 3 — Fondations (contextes, composants, navigation)
 - [ ] Phase 4 — Site public
 - [ ] Phase 5 — Mouvement

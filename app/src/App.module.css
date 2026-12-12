@@ -1,7 +1,4 @@
-/**
- * App.module.css — Styles de la page de contrôle temporaire (phase 1).
- * Utilise uniquement les variables de tokens.css.
- */
+/* App.module.css — Styles de la page de contrôle temporaire. Uniquement des variables de tokens.css. */
 
 .page {
   display: flex;
@@ -35,4 +32,20 @@
   padding: 28px;
   border-radius: var(--radius-lg);
   color: var(--text-secondary);
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.code {
+  margin: 16px 0 0;
+  white-space: pre-wrap;
+  font-size: 13px;
 }

@@ -1,0 +1,155 @@
+{
+  "count": 4,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "order": 1,
+      "title": {
+        "fr": "Animation TV",
+        "en": "TV hosting"
+      },
+      "description": {
+        "fr": "Il anime Kakatar sur la TFM : plateaux, invités et directs.",
+        "en": "He hosts Kakatar on TFM: studio shows, guests and live TV."
+      },
+      "proofs": [
+        {
+          "fr": "Kakatar · TFM",
+          "en": "Kakatar · TFM"
+        },
+        {
+          "fr": "Directs",
+          "en": "Live TV"
+        },
+        {
+          "fr": "Plateaux",
+          "en": "Studio shows"
+        }
+      ],
+      "caption": {
+        "fr": "Kakatar · TFM",
+        "en": "Kakatar · TFM"
+      },
+      "cta": {
+        "label": {
+          "fr": "L’inviter sur un plateau",
+          "en": "Invite him on your show"
+        },
+        "target": "contact",
+        "subject": "press"
+      }
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "title": {
+        "fr": "Stand-up",
+        "en": "Stand-up"
+      },
+      "description": {
+        "fr": "Seul en scène, il fait rire avec les codes et les sujets du quotidien sénégalais.",
+        "en": "Alone on stage, he turns everyday Senegalese life into comedy."
+      },
+      "proofs": [
+        {
+          "fr": "Abba Show · 19 déc. 2026",
+          "en": "Abba Show · Dec 19, 2026"
+        },
+        {
+          "fr": "Grand Théâtre, Dakar",
+          "en": "Grand Théâtre, Dakar"
+        }
+      ],
+      "caption": {
+        "fr": "Abba Show · Grand Théâtre",
+        "en": "Abba Show · Grand Théâtre"
+      },
+      "cta": {
+        "label": {
+          "fr": "Voir l’agenda",
+          "en": "See the shows"
+        },
+        "target": "agenda",
+        "subject": null
+      }
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "title": {
+        "fr": "Maître de cérémonie",
+        "en": "Master of ceremonies"
+      },
+      "description": {
+        "fr": "Galas, mariages, soirées d’entreprise : il tient la salle du début à la fin.",
+        "en": "Galas, weddings, corporate nights: he holds the room from start to finish."
+      },
+      "proofs": [
+        {
+          "fr": "Galas",
+          "en": "Galas"
+        },
+        {
+          "fr": "Mariages",
+          "en": "Weddings"
+        },
+        {
+          "fr": "Entreprises",
+          "en": "Corporate"
+        }
+      ],
+      "caption": {
+        "fr": "Galas & événements",
+        "en": "Galas & events"
+      },
+      "cta": {
+        "label": {
+          "fr": "Le réserver",
+          "en": "Book him"
+        },
+        "target": "contact",
+        "subject": "event"
+      }
+    },
+    {
+      "id": 4,
+      "order": 4,
+      "title": {
+        "fr": "Contenu & marques",
+        "en": "Content & brands"
+      },
+      "description": {
+        "fr": "Sketchs, lives et campagnes sponsorisées sur Instagram, TikTok, Snapchat et Facebook.",
+        "en": "Sketches, lives and sponsored campaigns on Instagram, TikTok, Snapchat and Facebook."
+      },
+      "proofs": [
+        {
+          "fr": "Placement de produit",
+          "en": "Product placement"
+        },
+        {
+          "fr": "Ambassadeur",
+          "en": "Ambassador"
+        },
+        {
+          "fr": "Contenu sponsorisé",
+          "en": "Sponsored content"
+        }
+      ],
+      "caption": {
+        "fr": "Réseaux sociaux",
+        "en": "Social media"
+      },
+      "cta": {
+        "label": {
+          "fr": "Proposer une collaboration",
+          "en": "Pitch a collaboration"
+        },
+        "target": "contact",
+        "subject": "collab"
+      }
+    }
+  ]
+}

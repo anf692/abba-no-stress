@@ -1,0 +1,62 @@
+{
+  "count": 5,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "subject": "event",
+      "full_name": "Awa Ndiaye",
+      "reach": "+221 7X XXX XX XX",
+      "summary": "Mariage · environ 300 invités · Saly",
+      "preferred_date": "2027-02-14",
+      "message": "Bonjour, nous aimerions qu’Abba anime notre mariage à Saly. Nous attendons environ 300 invités. Est-il disponible à cette date ?",
+      "status": "new",
+      "created_at": "2026-12-11T10:42:00Z"
+    },
+    {
+      "id": 2,
+      "subject": "collab",
+      "full_name": "Moussa Diallo",
+      "reach": "moussa@exemple.com",
+      "summary": "Contenu sponsorisé · 3 vidéos TikTok",
+      "preferred_date": null,
+      "message": "Bonjour, notre marque prépare une campagne pour janvier et souhaite proposer à Abba une série de 3 vidéos TikTok.",
+      "status": "new",
+      "created_at": "2026-12-10T18:05:00Z"
+    },
+    {
+      "id": 3,
+      "subject": "press",
+      "full_name": "Fatou Sarr",
+      "reach": "+221 7X XXX XX XX",
+      "summary": "Interview radio · 20 minutes",
+      "preferred_date": "2026-12-18",
+      "message": "Bonjour, nous aimerions recevoir Abba pour parler de l’Abba Show avant le 19 décembre.",
+      "status": "new",
+      "created_at": "2026-12-08T09:15:00Z"
+    },
+    {
+      "id": 4,
+      "subject": "event",
+      "full_name": "Ibrahima Faye",
+      "reach": "ibrahima@exemple.com",
+      "summary": "Soirée d’entreprise · Dakar",
+      "preferred_date": "2026-12-31",
+      "message": "Bonjour, nous organisons la soirée de fin d’année de notre entreprise et cherchons un maître de cérémonie.",
+      "status": "done",
+      "created_at": "2026-12-07T14:30:00Z"
+    },
+    {
+      "id": 5,
+      "subject": "other",
+      "full_name": "Khady Mbaye",
+      "reach": "+221 7X XXX XX XX",
+      "summary": "Invitation · action solidaire",
+      "preferred_date": null,
+      "message": "Bonjour Abba, notre association aimerait vous inviter à parrainer une collecte de fournitures scolaires.",
+      "status": "done",
+      "created_at": "2026-12-04T11:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "count": 4,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "order": 1,
+      "title": "Kakatar",
+      "caption": {
+        "fr": "TFM",
+        "en": "TFM"
+      },
+      "platform": "youtube",
+      "url": null,
+      "thumbnail": null,
+      "format": "landscape"
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "title": "Stand-up",
+      "caption": {
+        "fr": "Scène",
+        "en": "Stage"
+      },
+      "platform": "instagram",
+      "url": null,
+      "thumbnail": null,
+      "format": "portrait"
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "title": "Sketch",
+      "caption": {
+        "fr": "TikTok",
+        "en": "TikTok"
+      },
+      "platform": "tiktok",
+      "url": null,
+      "thumbnail": null,
+      "format": "portrait"
+    },
+    {
+      "id": 4,
+      "order": 4,
+      "title": "Gala",
+      "caption": {
+        "fr": "Événement",
+        "en": "Event"
+      },
+      "platform": "facebook",
+      "url": null,
+      "thumbnail": null,
+      "format": "landscape"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": 1,
+  "artist_name": "Abba No Stress",
+  "legal_name": "Babacar Camara",
+  "city": {
+    "fr": "Dakar, Sénégal",
+    "en": "Dakar, Senegal"
+  },
+  "logo": "/mock-media/logo-no-stress.png",
+  "hero": {
+    "role": {
+      "fr": "Animateur TV, humoriste et maître de cérémonie.",
+      "en": "TV host, comedian and master of ceremonies."
+    },
+    "portrait": "/mock-media/abba-hero.png",
+    "badge": "Kakatar · TFM"
+  },
+  "marquee": [
+    {
+      "fr": "Télévision",
+      "en": "Television"
+    },
+    {
+      "fr": "Stand-up",
+      "en": "Stand-up"
+    },
+    {
+      "fr": "Galas & événements",
+      "en": "Galas & events"
+    },
+    {
+      "fr": "Contenu digital",
+      "en": "Digital content"
+    },
+    {
+      "fr": "Partenariats",
+      "en": "Partnerships"
+    }
+  ],
+  "profile": {
+    "title": {
+      "fr": "Le rire,\nc’est son métier.",
+      "en": "Comedy\nis his craft."
+    },
+    "text": {
+      "fr": "Animateur à la TFM et figure du stand-up sénégalais, Abba fait vivre les plateaux, les scènes et les grands événements.",
+      "en": "TFM host and a leading name in Senegalese stand-up, Abba brings TV sets, stages and big events to life."
+    },
+    "timeline": [
+      {
+        "name": "Kakatar",
+        "role": {
+          "fr": "TFM · Animateur",
+          "en": "TFM · Host"
+        }
+      },
+      {
+        "name": "No Stress events",
+        "role": {
+          "fr": "Organisation d’événements",
+          "en": "Event production"
+        }
+      },
+      {
+        "name": "Stand-up",
+        "role": {
+          "fr": "Scène · Humoriste",
+          "en": "Stage · Comedian"
+        }
+      }
+    ],
+    "stats": [
+      {
+        "key": "instagram",
+        "label": {
+          "fr": "Instagram",
+          "en": "Instagram"
+        },
+        "value": null,
+        "suffix": "K"
+      },
+      {
+        "key": "tiktok",
+        "label": {
+          "fr": "TikTok",
+          "en": "TikTok"
+        },
+        "value": null,
+        "suffix": "K"
+      },
+      {
+        "key": "events",
+        "label": {
+          "fr": "Événements animés",
+          "en": "Events hosted"
+        },
+        "value": null,
+        "suffix": "+"
+      }
+    ]
+  },
+  "footer_line": {
+    "fr": "Animateur TV, humoriste et maître de cérémonie, basé à Dakar.",
+    "en": "TV host, comedian and master of ceremonies, based in Dakar."
+  },
+  "contact": {
+    "whatsapp": null,
+    "email": null
+  },
+  "socials": [
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": null
+    },
+    {
+      "platform": "tiktok",
+      "label": "TikTok",
+      "url": null
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "url": null
+    },
+    {
+      "platform": "snapchat",
+      "label": "Snapchat",
+      "url": null
+    },
+    {
+      "platform": "youtube",
+      "label": "YouTube",
+      "url": null
+    }
+  ],
+  "sections": {
+    "agenda": true,
+    "videos": true,
+    "gallery": true,
+    "partners": true
+  }
+}

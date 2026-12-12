@@ -1,0 +1,39 @@
+{
+  "count": 4,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "order": 1,
+      "title": "Kakatar",
+      "platform": "youtube",
+      "url": null,
+      "is_visible": true
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "title": "Stand-up",
+      "platform": "instagram",
+      "url": null,
+      "is_visible": true
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "title": "Sketch",
+      "platform": "tiktok",
+      "url": null,
+      "is_visible": true
+    },
+    {
+      "id": 4,
+      "order": 4,
+      "title": "Gala",
+      "platform": "facebook",
+      "url": null,
+      "is_visible": false
+    }
+  ]
+}
