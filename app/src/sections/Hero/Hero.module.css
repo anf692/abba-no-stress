@@ -1,0 +1,193 @@
+/* Hero.module.css — Valeurs de la maquette (desktop 1440 px, mobile 390 px). */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 900px;
+  /* Remonte sous la barre de navigation collée en haut */
+  margin-top: -64px;
+  padding: 0 var(--gutter) 44px;
+  overflow: hidden;
+}
+
+/* ---------- Formes décoratives (drapeau du Sénégal) ---------- */
+.shape {
+  position: absolute;
+}
+
+.sun {
+  right: clamp(-60px, 9vw, 200px);
+  bottom: -140px;
+  width: clamp(300px, 40vw, 600px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.circle {
+  top: 170px;
+  right: clamp(10px, 4vw, 80px);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+
+.square {
+  top: 470px;
+  right: clamp(260px, 38vw, 620px);
+  width: 90px;
+  height: 90px;
+  border-radius: var(--radius-lg);
+  background: var(--color-red);
+}
+
+/* ---------- Nom et photo ---------- */
+.name {
+  position: absolute;
+  top: 130px;
+  left: var(--gutter);
+  font-size: clamp(72px, 14vw, 216px);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  transform-origin: left top;
+}
+
+.dot {
+  color: var(--accent-text);
+}
+
+.portrait {
+  position: absolute;
+  right: clamp(-40px, 8vw, 180px);
+  bottom: 0;
+  width: auto;
+  height: clamp(480px, 56vw, 820px);
+  max-width: none;
+  transform-origin: bottom center;
+}
+
+.badge {
+  position: absolute;
+  top: 400px;
+  right: clamp(16px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-red);
+}
+
+/* ---------- Cartes du bas ---------- */
+.cards {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 520px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+}
+
+.logo {
+  width: auto;
+  height: 52px;
+  filter: var(--logo-filter);
+}
+
+.identityText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.legalName {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.role {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 780px;
+    margin-top: -56px;
+  }
+
+  .sun {
+    right: -60px;
+    bottom: 120px;
+    width: 320px;
+  }
+
+  .circle {
+    top: 150px;
+    right: 8px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .square {
+    top: 300px;
+    right: auto;
+    left: 18px;
+  }
+
+  .name {
+    top: 112px;
+    font-size: 58px;
+  }
+
+  .portrait {
+    right: -18px;
+    height: 470px;
+  }
+
+  /* Sur mobile : pas d'étiquette, pas de logo dans la carte, pas de boutons */
+  .badge,
+  .logo,
+  .actions {
+    display: none;
+  }
+
+  .identityText {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

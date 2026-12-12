@@ -1,0 +1,58 @@
+/* Gallery.module.css — Grille décalée (valeurs de la maquette). */
+
+.section {
+  padding-top: 40px;
+  padding-bottom: var(--space-section);
+}
+
+.heading {
+  margin-bottom: 36px;
+}
+
+.staggered {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+/* Décalage vertical : la 2e photo descend de 64 px, la 4e de 32 px */
+.staggered .photo:nth-child(2) {
+  margin-top: 64px;
+}
+
+.staggered .photo:nth-child(4) {
+  margin-top: 32px;
+}
+
+.wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.photo {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-bottom: var(--space-section-mobile);
+  }
+
+  .staggered,
+  .wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .wide {
+    margin-top: 10px;
+  }
+
+  .staggered .photo:nth-child(2) {
+    margin-top: 40px;
+  }
+}

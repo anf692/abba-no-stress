@@ -1,0 +1,180 @@
+/* Agenda.module.css — Styles de la section Agenda (Agenda, EventCard et Countdown). */
+
+.section {
+  padding-top: var(--space-section);
+  padding-bottom: 40px;
+}
+
+.heading {
+  margin-bottom: 36px;
+}
+
+.empty {
+  padding: 32px 0;
+  color: var(--text-secondary);
+}
+
+/* ---------- Carte ---------- */
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 32px;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+}
+
+.poster {
+  flex: 0 1 340px;
+  align-self: flex-start;
+  width: 340px;
+  min-width: 0;
+  height: auto;
+  border-radius: 24px;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 480px;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  padding: 20px 16px 16px 0;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ---------- Compte à rebours ---------- */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 460px;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 8px;
+  border-radius: 18px;
+  background: var(--field);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.unitLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- Informations et tarifs ---------- */
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 24px;
+  font-size: 15px;
+}
+
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.detail svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price {
+  padding: 10px 16px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+/* ---------- Boutons ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.buttons .ticket,
+.buttons .phone {
+  border-radius: 18px;
+}
+
+.buttons .ticket {
+  padding: 0 24px;
+}
+
+.buttons .phone {
+  padding: 0 20px;
+}
+
+/* ---------- Lien « Vous organisez un événement ? » ---------- */
+.organise {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-top: var(--space-section-mobile);
+  }
+
+  .body {
+    padding: 4px 4px 4px;
+  }
+}

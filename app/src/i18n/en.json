@@ -30,7 +30,8 @@
     "dressCode": "Dress code: {value}",
     "buy": "Get my ticket",
     "organise": "Planning an event? Book Abba",
-    "empty": "No dates announced yet."
+    "empty": "No dates announced yet.",
+    "posterAlt": "Poster: {title}"
   },
   "profile": {
     "kicker": "Profile",
@@ -43,7 +44,8 @@
   "videos": {
     "title": "Videos",
     "follow": "Follow Abba",
-    "play": "Play video {title}"
+    "play": "Play video {title}",
+    "carousel": "Abba’s videos, scroll horizontally"
   },
   "gallery": {
     "title": "Gallery"
@@ -73,7 +75,8 @@
     "send": "Send my request",
     "sending": "Sending…",
     "sent": "Request sent ✓ Abba’s team will get back to you.",
-    "wait": "Please wait {seconds}s before sending again."
+    "wait": "Please wait {seconds}s before sending again.",
+    "sendError": "Your request could not be sent. Check the fields and try again."
   },
   "errors": {
     "required": "This field is required.",
@@ -100,5 +103,10 @@
     "title": "Page not found",
     "text": "This page does not exist or has moved.",
     "back": "Back to home"
+  },
+  "placeholder": {
+    "photo": "Photo",
+    "thumbnail": "Thumbnail",
+    "action": "Abba in action"
   }
 }

@@ -1,0 +1,166 @@
+/* Contact.module.css — Styles de la section Contact (Contact et ContactForm). */
+
+.section {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px;
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+
+/* Disque jaune décoratif, derrière le formulaire en verre */
+.shape {
+  position: absolute;
+  top: -30px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ---------- Colonne de gauche ---------- */
+.intro {
+  position: relative;
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: pre-line;
+}
+
+.text {
+  max-width: 400px;
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 18px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+/* ---------- Formulaire ---------- */
+.form {
+  position: relative;
+  display: flex;
+  flex: 1.4 1 480px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-xl);
+}
+
+.subjects {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.subjectList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subject {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.subject[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.counter {
+  margin-top: -10px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.formError {
+  font-size: 14px;
+}
+
+.success {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Le message de succès n'occupe pas de place tant qu'il est vide */
+.success:empty {
+  display: none;
+}
+
+.submit {
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.submit:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

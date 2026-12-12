@@ -1,0 +1,47 @@
+/* Marquee.module.css — Bandeau pleine largeur entre deux lignes fines. */
+
+.band {
+  overflow: hidden;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--nav-link);
+  /* Les mots sont écrits 2 fois : défiler de -50 % ramène exactement au départ */
+  animation: scroll 32s linear infinite;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.item {
+  display: flex;
+  gap: 48px;
+}
+
+.star {
+  color: var(--accent-text);
+}
+
+@media (max-width: 760px) {
+  .band {
+    padding: 18px 0;
+  }
+
+  .track {
+    font-size: 26px;
+  }
+}

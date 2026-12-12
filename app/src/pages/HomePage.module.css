@@ -1,5 +1,6 @@
-/* HomePage.module.css — Hauteur minimale tant que les sections ne sont pas là. */
+/* HomePage.module.css — Hauteur de la page pendant le chargement ou en cas d'erreur. */
 
-.main {
+.waiting {
   min-height: 70vh;
+  padding-top: 120px;
 }

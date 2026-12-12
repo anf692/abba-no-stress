@@ -1,0 +1,181 @@
+/* Services.module.css — Styles de « Ce qu'il fait » (Services et ServiceItem). */
+
+.section {
+  padding-top: 40px;
+  padding-bottom: var(--space-section);
+}
+
+.heading {
+  margin-bottom: 40px;
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* ---------- Accordéon ---------- */
+.list {
+  display: flex;
+  flex: 1 1 500px;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 26px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  text-align: left;
+  transition: background-color var(--duration-fast);
+}
+
+.row:hover {
+  background: var(--field);
+}
+
+.number {
+  width: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.name {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  opacity: 0.45;
+  transition: opacity 0.4s;
+}
+
+.toggle {
+  display: flex;
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* Ligne ouverte : numéro en jaune, titre net, « + » tourné en « × » */
+.open .number {
+  color: var(--accent-text);
+}
+
+.open .name {
+  opacity: 1;
+}
+
+.open .toggle {
+  transform: rotate(45deg);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 8px 28px 60px;
+}
+
+.description {
+  max-width: 480px;
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proof {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel .action {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+
+/* ---------- Grande image ---------- */
+.visual {
+  position: sticky;
+  top: 100px;
+  flex: 1 1 420px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.caption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 24px;
+}
+
+.captionNumber {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent-text);
+}
+
+.captionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.captionTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.captionWhere {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-bottom: var(--space-section-mobile);
+  }
+
+  .panel {
+    padding-left: 8px;
+  }
+
+  .visual {
+    position: relative;
+    top: auto;
+  }
+}

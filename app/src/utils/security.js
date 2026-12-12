@@ -30,6 +30,24 @@ export function whatsappUrl(phone, message = '') {
   return message ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : `https://wa.me/${digits}`
 }
 
+// Adresse à mettre dans l'iframe d'une vidéo YouTube (version sans cookies).
+// Les autres plateformes (TikTok, Instagram…) s'ouvrent dans un nouvel onglet : renvoie null.
+export function youtubeEmbedUrl(url) {
+  const safe = safeUrl(url)
+  if (!safe || !safe.startsWith('https://')) return null
+  const address = new URL(safe)
+  const host = address.hostname.replace(/^www\.|^m\./, '')
+
+  let videoId = null
+  if (host === 'youtu.be') videoId = address.pathname.slice(1)
+  if (host === 'youtube.com') {
+    videoId = address.searchParams.get('v') || address.pathname.split('/shorts/')[1] || null
+  }
+  // Un identifiant YouTube ne contient que lettres, chiffres, - et _
+  if (!videoId || !/^[\w-]{6,20}$/.test(videoId)) return null
+  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`
+}
+
 // Lien e-mail : mailto: seulement si l'adresse a une forme valide
 export function mailtoUrl(email) {
   const address = String(email ?? '').trim()

@@ -11,7 +11,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 48px;
-  max-width: var(--container);
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 96px var(--gutter) 0;
 }
@@ -120,6 +120,14 @@
 }
 
 @media (max-width: 760px) {
+  .top {
+    padding: 64px 24px 0;
+  }
+
+  .bottom {
+    padding: 18px 24px 32px;
+  }
+
   .wordmark {
     margin-top: 56px;
     padding: 0 24px;

@@ -70,18 +70,24 @@ src/
 │   ├── publicService.js     getSite(), getUpcomingEvents(), sendContactRequest()…
 │   ├── authService.js       login(), logout(), getCurrentUser()
 │   └── adminService.js      getDashboard(), getRequests(), updateRequestStatus()…
-├── hooks/useApi.js          { data, isLoading, error, reload } pour un chargement
+├── hooks/
+│   ├── useApi.js            { data, isLoading, error, reload } pour un chargement
+│   └── useCountdown.js      Jours, heures, minutes, secondes avant une date
 ├── contexts/
 │   ├── ThemeContext.jsx     Sombre / clair, posé sur <html data-theme>
 │   ├── LanguageContext.jsx  FR / EN : t('cle') pour l'interface, pick({ fr, en }) pour l'API
 │   └── AuthContext.jsx      Utilisateur connecté au back-office
 ├── i18n/                    fr.json, en.json : textes de l'interface
 ├── components/
-│   ├── ui/                  Button, IconButton, Icon, SegmentedControl, Loader, ErrorState
+│   ├── ui/                  Button, IconButton, Icon, SegmentedControl, Loader, ErrorState,
+│   │                        SectionHeading, ImagePlaceholder, Field
 │   └── layout/              PublicLayout, Navbar, MobileMenu, Footer, navLinks.js
-├── pages/                   HomePage, NotFoundPage
+├── sections/                Une section de la page d'accueil par dossier :
+│                            Hero, Marquee, Agenda, Profile, Services, Videos, Gallery, Partners, Contact
+├── pages/                   HomePage (assemble les sections), NotFoundPage
 ├── utils/
-│   ├── security.js          safeUrl(), whatsappUrl(), mailtoUrl()
+│   ├── security.js          safeUrl(), whatsappUrl(), youtubeEmbedUrl(), mailtoUrl()
+│   ├── format.js            Dates et heures (Dakar), prix en F CFA, numéros de téléphone
 │   └── storage.js           Mémorise le thème et la langue
 └── styles/                  tokens.css (variables de design), global.css
 ```
@@ -97,7 +103,7 @@ Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vid
 - [x] Phase 1 — Installation
 - [x] Phase 2 — Couche de données
 - [x] Phase 3 — Fondations (contextes, composants, navigation)
-- [ ] Phase 4 — Site public
+- [x] Phase 4 — Site public
 - [ ] Phase 5 — Mouvement
 - [ ] Phase 6 — Back-office
 - [ ] Phase 7 — Validation et sécurité

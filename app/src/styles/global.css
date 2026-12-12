@@ -114,7 +114,7 @@ a:hover {
 
 /* ---------- Classes utilitaires ---------- */
 
-/* Conteneur centré, largeur maximale de la maquette */
+/* Conteneur centré : 1280 px de contenu, plus les marges sur les côtés */
 .container {
   width: 100%;
   max-width: calc(var(--container) + 2 * var(--gutter));

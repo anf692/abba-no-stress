@@ -30,7 +30,8 @@
     "dressCode": "Dress code : {value}",
     "buy": "Acheter mon billet",
     "organise": "Vous organisez un événement ? Réservez Abba",
-    "empty": "Aucune date annoncée pour le moment."
+    "empty": "Aucune date annoncée pour le moment.",
+    "posterAlt": "Affiche : {title}"
   },
   "profile": {
     "kicker": "Profil",
@@ -43,7 +44,8 @@
   "videos": {
     "title": "Vidéos",
     "follow": "Suivre Abba",
-    "play": "Lire la vidéo {title}"
+    "play": "Lire la vidéo {title}",
+    "carousel": "Vidéos d’Abba, faites défiler horizontalement"
   },
   "gallery": {
     "title": "Galerie"
@@ -73,7 +75,8 @@
     "send": "Envoyer ma demande",
     "sending": "Envoi en cours…",
     "sent": "Demande envoyée ✓ L’équipe d’Abba vous recontacte.",
-    "wait": "Merci de patienter {seconds} s avant un nouvel envoi."
+    "wait": "Merci de patienter {seconds} s avant un nouvel envoi.",
+    "sendError": "L’envoi n’a pas abouti. Vérifiez les champs et réessayez."
   },
   "errors": {
     "required": "Ce champ est obligatoire.",
@@ -100,5 +103,10 @@
     "title": "Page introuvable",
     "text": "Cette page n’existe pas ou a été déplacée.",
     "back": "Retour à l’accueil"
+  },
+  "placeholder": {
+    "photo": "Photo",
+    "thumbnail": "Miniature",
+    "action": "Abba en action"
   }
 }

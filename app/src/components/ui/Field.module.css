@@ -1,0 +1,51 @@
+/* Field.module.css — Libellé, champ arrondi et message d'erreur. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.input {
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--field-border);
+  border-radius: 16px;
+  background: var(--field);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-red);
+}
+
+.textarea {
+  height: auto;
+  min-height: 112px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.error {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+/* Petite pastille rouge devant le message, pour ne pas dépendre de la seule couleur du texte */
+.error::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--color-red);
+}
