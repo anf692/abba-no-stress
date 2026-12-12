@@ -45,10 +45,13 @@
 }
 
 /* ---------- Nom et photo ---------- */
-.name {
+.nameBox {
   position: absolute;
   top: 130px;
   left: var(--gutter);
+}
+
+.name {
   font-size: clamp(72px, 14vw, 216px);
   line-height: 0.84;
   letter-spacing: -0.055em;
@@ -59,10 +62,14 @@
   color: var(--accent-text);
 }
 
-.portrait {
+.portraitBox {
   position: absolute;
   right: clamp(-40px, 8vw, 180px);
   bottom: 0;
+}
+
+.portrait {
+  display: block;
   width: auto;
   height: clamp(480px, 56vw, 820px);
   max-width: none;
@@ -143,6 +150,54 @@
   border-radius: var(--radius-lg);
 }
 
+/* ---------- Effets au défilement (760 premiers pixels) ----------
+   Seulement dans les navigateurs qui savent lier une animation au défilement.
+   Ailleurs, le hero reste simplement immobile.
+   scroll(root) : on suit le défilement de la page entière (pas celui du hero). */
+@supports (animation-timeline: scroll(root)) {
+  /* Le nom grossit, se floute et disparaît */
+  .name {
+    animation: nameAway linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 760px;
+  }
+
+  /* La photo recule légèrement */
+  .portrait {
+    animation: portraitAway linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 760px;
+  }
+
+  /* Les cartes du bas descendent et s'effacent */
+  .cards {
+    animation: cardsAway linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 640px;
+  }
+}
+
+@keyframes nameAway {
+  to {
+    opacity: 0;
+    transform: translateY(-140px) scale(1.1);
+    filter: blur(8px);
+  }
+}
+
+@keyframes portraitAway {
+  to {
+    transform: translateY(90px) scale(0.94);
+  }
+}
+
+@keyframes cardsAway {
+  to {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
   .hero {
@@ -169,13 +224,19 @@
     left: 18px;
   }
 
-  .name {
+  .nameBox {
     top: 112px;
+  }
+
+  .name {
     font-size: 58px;
   }
 
-  .portrait {
+  .portraitBox {
     right: -18px;
+  }
+
+  .portrait {
     height: 470px;
   }
 

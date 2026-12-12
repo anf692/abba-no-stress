@@ -9,6 +9,7 @@ import { useLanguage } from '../../contexts/LanguageContext.jsx'
 import { useApi } from '../../hooks/useApi.js'
 import { getPartners } from '../../services/publicService.js'
 import styles from './Partners.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 // Un logo : l'image si elle existe, sinon le nom du partenaire.
 // isCopy : logo de la copie qui sert à boucler ; son lien ne reçoit pas le focus clavier.
@@ -37,6 +38,7 @@ function Logo({ partner, isCopy }) {
 
 export default function Partners() {
   const { t } = useLanguage()
+  const reveal = useReveal()
   const { data: partners, isLoading, error, reload } = useApi(getPartners)
 
   if (partners && partners.length === 0) return null
@@ -52,7 +54,7 @@ export default function Partners() {
       {error && <ErrorState error={error} onRetry={reload} />}
 
       {rows && (
-        <div className={styles.rows}>
+        <div ref={reveal} className={`reveal ${styles.rows}`}>
           {rows.map((row, rowIndex) => (
             <div key={rowIndex} className={`${styles.row} ${rowIndex === 1 ? styles.reverse : ''}`}>
               {[...row, ...row].map((partner, index) => (

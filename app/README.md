@@ -72,7 +72,8 @@ src/
 │   └── adminService.js      getDashboard(), getRequests(), updateRequestStatus()…
 ├── hooks/
 │   ├── useApi.js            { data, isLoading, error, reload } pour un chargement
-│   └── useCountdown.js      Jours, heures, minutes, secondes avant une date
+│   ├── useCountdown.js      Jours, heures, minutes, secondes avant une date
+│   └── useReveal.js         Fait apparaître un bloc quand il entre à l'écran
 ├── contexts/
 │   ├── ThemeContext.jsx     Sombre / clair, posé sur <html data-theme>
 │   ├── LanguageContext.jsx  FR / EN : t('cle') pour l'interface, pick({ fr, en }) pour l'API
@@ -89,8 +90,15 @@ src/
 │   ├── security.js          safeUrl(), whatsappUrl(), youtubeEmbedUrl(), mailtoUrl()
 │   ├── format.js            Dates et heures (Dakar), prix en F CFA, numéros de téléphone
 │   └── storage.js           Mémorise le thème et la langue
-└── styles/                  tokens.css (variables de design), global.css
+└── styles/                  tokens.css (variables de design), global.css,
+                             motion.css (apparition, entrée de page, formes qui flottent)
 ```
+
+### Animations
+
+- **Apparition au défilement** : `const reveal = useReveal()` puis `<div ref={reveal} className="reveal">`.
+- **Effets liés au défilement** (hero, parallaxe de la galerie, grand nom du footer) : CSS `animation-timeline`, dans un `@supports`. Les navigateurs qui ne le connaissent pas affichent simplement la page immobile.
+- **« Réduire les animations »** activé dans le système : tout s'arrête et tout s'affiche directement.
 
 Le chemin d'une donnée : **composant → hook → service → client → faux serveur ou Django**. Un composant n'appelle jamais `fetch` directement.
 
@@ -104,7 +112,7 @@ Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vid
 - [x] Phase 2 — Couche de données
 - [x] Phase 3 — Fondations (contextes, composants, navigation)
 - [x] Phase 4 — Site public
-- [ ] Phase 5 — Mouvement
+- [x] Phase 5 — Mouvement
 - [ ] Phase 6 — Back-office
 - [ ] Phase 7 — Validation et sécurité
 - [ ] Phase 8 — Finition

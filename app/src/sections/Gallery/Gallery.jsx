@@ -9,9 +9,11 @@ import { useLanguage } from '../../contexts/LanguageContext.jsx'
 import { useApi } from '../../hooks/useApi.js'
 import { getGallery } from '../../services/publicService.js'
 import styles from './Gallery.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 export default function Gallery() {
   const { t, pick } = useLanguage()
+  const reveal = useReveal()
   const { data: photos, isLoading, error, reload } = useApi(getGallery)
 
   if (photos && photos.length === 0) return null
@@ -20,7 +22,7 @@ export default function Gallery() {
   const renderGrid = (list, gridClass) => (
     <div className={gridClass}>
       {list.map((photo) => (
-        <figure key={photo.id} className={styles.photo}>
+        <figure key={photo.id} ref={reveal} className={`reveal ${styles.photo}`}>
           <ImagePlaceholder src={photo.image} alt={pick(photo.alt)} label={t('placeholder.photo')} ratio={photo.ratio} />
         </figure>
       ))}

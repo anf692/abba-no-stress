@@ -9,9 +9,11 @@ import { useApi } from '../../hooks/useApi.js'
 import { getUpcomingEvents } from '../../services/publicService.js'
 import EventCard from './EventCard.jsx'
 import styles from './Agenda.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 export default function Agenda({ onChooseSubject }) {
   const { t } = useLanguage()
+  const reveal = useReveal()
   const { data: events, isLoading, error, reload } = useApi(getUpcomingEvents)
   const featured = events?.find((event) => event.isFeatured) ?? events?.[0]
 
@@ -24,7 +26,7 @@ export default function Agenda({ onChooseSubject }) {
       {events && !featured && <p className={styles.empty}>{t('agenda.empty')}</p>}
       {featured && <EventCard event={featured} />}
 
-      <a href="/#contact" className={styles.organise} onClick={() => onChooseSubject('event')}>
+      <a ref={reveal} href="/#contact" className={`reveal ${styles.organise}`} onClick={() => onChooseSubject('event')}>
         {t('agenda.organise')}
         <Icon name="arrowRight" size={18} strokeWidth={2} />
       </a>

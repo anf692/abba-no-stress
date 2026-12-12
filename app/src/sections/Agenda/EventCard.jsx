@@ -8,9 +8,11 @@ import { useLanguage } from '../../contexts/LanguageContext.jsx'
 import { formatLongDate, formatPhone, formatPrice, formatTime, phoneUrl } from '../../utils/format.js'
 import Countdown from './Countdown.jsx'
 import styles from './Agenda.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 export default function EventCard({ event }) {
   const { t, pick, lang } = useLanguage()
+  const reveal = useReveal()
   const venue = [event.venue, event.city].filter(Boolean).join(', ')
   const dressCode = pick(event.dressCode)
 
@@ -23,7 +25,7 @@ export default function EventCard({ event }) {
   ].filter((detail) => detail.text)
 
   return (
-    <article className={`glass ${styles.card}`}>
+    <article ref={reveal} className={`reveal glass ${styles.card}`}>
       <ImagePlaceholder
         src={event.poster}
         alt={t('agenda.posterAlt', { title: event.title })}

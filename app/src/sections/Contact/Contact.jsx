@@ -7,18 +7,20 @@ import { formatPhone } from '../../utils/format.js'
 import { mailtoUrl, whatsappUrl } from '../../utils/security.js'
 import ContactForm from './ContactForm.jsx'
 import styles from './Contact.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 export default function Contact({ site, subject, onSubjectChange }) {
   const { t } = useLanguage()
+  const reveal = useReveal()
   const whatsapp = whatsappUrl(site.contact.whatsapp)
   const email = mailtoUrl(site.contact.email)
   const socials = site.socials.filter((social) => social.url)
 
   return (
     <section id="contact" aria-labelledby="contact-title" className={`container ${styles.section}`}>
-      <div aria-hidden="true" className={styles.shape} />
+      <div aria-hidden="true" className={`float ${styles.shape}`} />
 
-      <div className={styles.intro}>
+      <div ref={reveal} className={`reveal ${styles.intro}`}>
         <h2 id="contact-title" className={styles.title}>
           {t('contact.title')}
         </h2>

@@ -9,9 +9,11 @@ import { useApi } from '../../hooks/useApi.js'
 import { getVideos } from '../../services/publicService.js'
 import VideoCard from './VideoCard.jsx'
 import styles from './Videos.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 export default function Videos({ socials }) {
   const { t } = useLanguage()
+  const reveal = useReveal()
   const { data: videos, isLoading, error, reload } = useApi(getVideos)
   // Un réseau sans lien (null) n'est pas affiché
   const links = socials.filter((social) => social.url)
@@ -24,7 +26,7 @@ export default function Videos({ socials }) {
         <SectionHeading id="videos-title" title={t('videos.title')} />
 
         {links.length > 0 && (
-          <div className={`glass ${styles.follow}`}>
+          <div ref={reveal} className={`reveal glass ${styles.follow}`}>
             <span className={styles.followLabel}>{t('videos.follow')}</span>
             {links.map((social) => (
               <a
@@ -47,7 +49,7 @@ export default function Videos({ socials }) {
 
       {videos && (
         // tabIndex : la zone qui défile peut recevoir le focus et défiler avec les flèches du clavier
-        <div className={styles.carousel} role="region" aria-label={t('videos.carousel')} tabIndex={0}>
+        <div ref={reveal} className={`reveal ${styles.carousel}`} role="region" aria-label={t('videos.carousel')} tabIndex={0}>
           {videos.map((video) => (
             <VideoCard key={video.id} video={video} />
           ))}

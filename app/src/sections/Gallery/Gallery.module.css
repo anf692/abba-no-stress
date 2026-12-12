@@ -37,6 +37,25 @@
   border-radius: var(--radius-lg);
 }
 
+/* Léger parallaxe : la 1re et la 3e photo glissent de 48 px vers le haut pendant le défilement.
+   Seulement dans les navigateurs qui savent lier une animation au défilement. */
+@supports (animation-timeline: view()) {
+  .staggered .photo:nth-child(1),
+  .staggered .photo:nth-child(3) {
+    animation: parallax linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes parallax {
+  from {
+    transform: translateY(48px);
+  }
+  to {
+    transform: translateY(-48px);
+  }
+}
+
 @media (max-width: 760px) {
   .section {
     padding-bottom: var(--space-section-mobile);

@@ -1,0 +1,56 @@
+/* motion.css — Animations partagées par plusieurs sections.
+   Les effets liés à une seule section (hero, galerie, footer, défilants)
+   sont dans le fichier CSS de cette section. */
+
+/* ---------- Apparition au défilement (avec useReveal) ----------
+   Le bloc monte de 56 px, passe de flou à net et d'invisible à visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(56px) scale(0.97);
+  filter: blur(10px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out),
+    filter var(--duration-reveal) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- Entrée de page ----------
+   Montée de 40 px en 1,1 s. Le décalage se règle avec style={{ animationDelay: '.35s' }}. */
+.enter {
+  animation: enter var(--duration-reveal) var(--ease-out) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* ---------- Formes décoratives qui flottent (10 s, aller-retour) ---------- */
+.float {
+  animation: float 10s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translate(40px, -30px) rotate(14deg);
+  }
+}
+
+/* ---------- « Réduire les animations » ----------
+   tokens.css coupe déjà toutes les animations et transitions.
+   Ici on s'assure en plus que les blocs sont visibles tout de suite. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

@@ -1,6 +1,7 @@
 // Hero.jsx — Premier écran : grand nom « Abba No Stress. » derrière la photo détourée,
 // formes colorées, étiquette « Kakatar · TFM » (desktop), carte d'identité et boutons (desktop).
-// Les effets au défilement sont ajoutés en phase 5.
+// Animations : entrée en décalé (.enter), formes qui flottent (.float),
+// et effets au défilement dans Hero.module.css (le nom s'efface, la photo recule).
 import Button from '../../components/ui/Button.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { useLanguage } from '../../contexts/LanguageContext.jsx'
@@ -13,29 +14,35 @@ export default function Hero({ site, onChooseSubject }) {
 
   return (
     <header className={styles.hero}>
-      <div aria-hidden="true" className={`${styles.shape} ${styles.sun}`} />
-      <div aria-hidden="true" className={`${styles.shape} ${styles.circle}`} />
-      <div aria-hidden="true" className={`${styles.shape} ${styles.square}`} />
+      {/* animationDelay négatif : les formes ne bougent pas toutes en même temps */}
+      <div aria-hidden="true" className={`float ${styles.shape} ${styles.sun}`} />
+      <div aria-hidden="true" className={`float ${styles.shape} ${styles.circle}`} style={{ animationDelay: '-5s' }} />
+      <div aria-hidden="true" className={`float ${styles.shape} ${styles.square}`} style={{ animationDelay: '-3s' }} />
 
-      <h1 className={styles.name}>
-        Abba
-        <br />
-        No Stress<span className={styles.dot}>.</span>
-      </h1>
+      {/* Le bloc extérieur fait l'entrée, l'élément intérieur fait l'effet au défilement */}
+      <div className={`enter ${styles.nameBox}`}>
+        <h1 className={styles.name}>
+          Abba
+          <br />
+          No Stress<span className={styles.dot}>.</span>
+        </h1>
+      </div>
 
       {site.hero.portrait && (
-        <img src={site.hero.portrait} alt={site.artistName} className={styles.portrait} />
+        <div className={`enter ${styles.portraitBox}`} style={{ animationDelay: '.15s' }}>
+          <img src={site.hero.portrait} alt={site.artistName} className={styles.portrait} />
+        </div>
       )}
 
       {site.hero.badge && (
-        <div className={`glass glass--strong ${styles.badge}`}>
+        <div className={`enter glass glass--strong ${styles.badge}`} style={{ animationDelay: '.5s' }}>
           <span aria-hidden="true" className={styles.live} />
           {site.hero.badge}
         </div>
       )}
 
       <div className={styles.cards}>
-        <div className={`glass glass--strong ${styles.identity}`}>
+        <div className={`enter glass glass--strong ${styles.identity}`} style={{ animationDelay: '.35s' }}>
           {site.logo && <img src={site.logo} alt="No Stress events" className={styles.logo} />}
           <div className={styles.identityText}>
             <span className={styles.legalName}>
@@ -45,7 +52,7 @@ export default function Hero({ site, onChooseSubject }) {
           </div>
         </div>
 
-        <div className={`glass glass--strong ${styles.actions}`}>
+        <div className={`enter glass glass--strong ${styles.actions}`} style={{ animationDelay: '.45s' }}>
           <Button href="/#contact" icon="arrowUpRight" onClick={() => onChooseSubject('event')}>
             {t('hero.book')}
           </Button>

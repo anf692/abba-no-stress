@@ -7,9 +7,11 @@ import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 import { visibleLinks } from './navLinks.js'
 import styles from './Footer.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 export default function Footer({ site }) {
   const { t, pick } = useLanguage()
+  const reveal = useReveal()
   const socials = (site?.socials ?? []).filter((social) => social.url)
   const email = mailtoUrl(site?.contact.email)
   const whatsapp = whatsappUrl(site?.contact.whatsapp)
@@ -17,7 +19,7 @@ export default function Footer({ site }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.top}>
-        <div className={styles.intro}>
+        <div ref={reveal} className={`reveal ${styles.intro}`}>
           {site?.logo && <img src={site.logo} alt="No Stress events" className={styles.logo} />}
           {site && <p className={styles.line}>{pick(site.footerLine)}</p>}
           <Button href="/#contact" icon="arrowUpRight" className={styles.cta}>
@@ -25,7 +27,7 @@ export default function Footer({ site }) {
           </Button>
         </div>
 
-        <div className={styles.columns}>
+        <div ref={reveal} className={`reveal ${styles.columns}`}>
           <nav aria-label={t('footer.site')} className={styles.column}>
             <span className={styles.title}>{t('footer.site')}</span>
             {visibleLinks(site?.sections).map((link) => (

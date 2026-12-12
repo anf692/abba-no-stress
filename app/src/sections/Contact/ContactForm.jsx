@@ -6,6 +6,7 @@ import Field from '../../components/ui/Field.jsx'
 import { useLanguage } from '../../contexts/LanguageContext.jsx'
 import { sendContactRequest } from '../../services/publicService.js'
 import styles from './Contact.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 const SUBJECTS = ['event', 'collab', 'press', 'other']
 const EMPTY_FORM = { fullName: '', reach: '', message: '', website: '' }
@@ -13,6 +14,7 @@ const MESSAGE_MAX = 1000
 
 export default function ContactForm({ subject, onSubjectChange }) {
   const { t } = useLanguage()
+  const reveal = useReveal()
   const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle') // idle | sending | sent
   const [fieldErrors, setFieldErrors] = useState({})
@@ -48,7 +50,7 @@ export default function ContactForm({ subject, onSubjectChange }) {
   }
 
   return (
-    <form className={`glass glass--strong ${styles.form}`} onSubmit={handleSubmit} noValidate>
+    <form ref={reveal} className={`reveal glass glass--strong ${styles.form}`} onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.subjects}>
         <legend className={styles.legend}>{t('contact.subjectLabel')}</legend>
         <div className={styles.subjectList}>

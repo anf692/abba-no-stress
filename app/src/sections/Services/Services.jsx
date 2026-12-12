@@ -11,12 +11,14 @@ import { useApi } from '../../hooks/useApi.js'
 import { getServices } from '../../services/publicService.js'
 import ServiceItem from './ServiceItem.jsx'
 import styles from './Services.module.css'
+import { useReveal } from '../../hooks/useReveal.js'
 
 // "1" → "01"
 const number = (index) => String(index + 1).padStart(2, '0')
 
 export default function Services({ onChooseSubject }) {
   const { t, pick } = useLanguage()
+  const reveal = useReveal()
   const { data: services, isLoading, error, reload } = useApi(getServices)
   const [openIndex, setOpenIndex] = useState(0)
   const current = services?.[openIndex]
@@ -38,7 +40,7 @@ export default function Services({ onChooseSubject }) {
 
       {services && (
         <div className={styles.layout}>
-          <div className={styles.list}>
+          <div ref={reveal} className={`reveal ${styles.list}`}>
             {services.map((service, index) => (
               <ServiceItem
                 key={service.id}
@@ -51,7 +53,7 @@ export default function Services({ onChooseSubject }) {
             ))}
           </div>
 
-          <div className={styles.visual}>
+          <div ref={reveal} className={`reveal ${styles.visual}`}>
             <ImagePlaceholder label={t('placeholder.action')} ratio="4/5" />
             {current && (
               <div className={`glass glass--strong ${styles.caption}`}>

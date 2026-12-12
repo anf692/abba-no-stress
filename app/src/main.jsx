@@ -15,6 +15,7 @@ import '@fontsource/inter/600.css'
 // Ordre important : d'abord les variables, ensuite les styles qui les utilisent
 import './styles/tokens.css'
 import './styles/global.css'
+import './styles/motion.css'
 
 import App from './App.jsx'
 import { LanguageProvider } from './contexts/LanguageContext.jsx'
