@@ -1,0 +1,109 @@
+/*
+  tokens.css — Variables de design du portfolio Abba No Stress
+  Source : maquette Claude Design (desktop, mobile, back-office).
+  Règle : aucun composant n'écrit une couleur en dur ; il utilise ces variables.
+  Le thème est choisi avec l'attribut data-theme sur <html> : "dark" (par défaut) ou "light".
+*/
+
+:root {
+  /* ---------- Marque (identiques dans les deux thèmes) ---------- */
+  --color-accent: #FFC83D;          /* jaune : boutons principaux, points, badges actifs */
+  --color-on-accent: #0B0B0C;       /* texte posé sur le jaune */
+  --color-green: #1E7F4F;           /* formes décoratives, interrupteurs activés */
+  --color-red: #E2412E;             /* formes décoratives, pastille "en direct" */
+  --color-blue: #2F6FED;            /* badge "Presse" du back-office */
+
+  /* ---------- Typographie ---------- */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif; /* titres, chiffres, grand nom du footer (600, 800) */
+  --font-body: 'Inter', system-ui, sans-serif;                   /* texte courant (400, 500, 600) */
+  --text-base: 16px;
+  --line-height: 1.5;
+
+  /* ---------- Rayons ---------- */
+  --radius-sm: 14px;   /* champs, petits boutons */
+  --radius-md: 20px;   /* boutons, cartes vidéo */
+  --radius-lg: 28px;   /* cartes en verre */
+  --radius-xl: 36px;   /* formulaire contact, carte agenda */
+  --radius-pill: 999px;
+
+  /* ---------- Espacements ---------- */
+  --space-section: 140px;        /* desktop */
+  --space-section-mobile: 88px;  /* mobile */
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  /* ---------- Mouvement ---------- */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --duration-fast: .3s;
+  --duration-base: .6s;
+  --duration-reveal: 1.1s;
+
+  /* ---------- Verre (glassmorphisme) ---------- */
+  --glass-blur: 28px;
+  --glass-blur-strong: 44px;
+}
+
+/* ---------- Thème sombre (par défaut) ---------- */
+:root,
+[data-theme='dark'] {
+  --bg: #0B0B0C;
+  --fg: #F5F5F7;
+  --text-secondary: #C7C7CC;
+  --text-muted: #A1A1A6;
+  --nav-link: #D1D1D6;
+  --accent-text: var(--color-accent);   /* accent utilisé comme couleur de texte */
+  --line: rgba(255, 255, 255, .08);
+  --glass: rgba(255, 255, 255, .07);
+  --glass-strong: rgba(18, 18, 20, .74);
+  --glass-border: rgba(255, 255, 255, .14);
+  --glass-highlight: rgba(255, 255, 255, .30);
+  --shadow: rgba(0, 0, 0, .38);
+  --field: rgba(255, 255, 255, .08);
+  --field-border: rgba(255, 255, 255, .16);
+  --placeholder-bg: #1C1C1F;
+  --placeholder-fg: #8E8E93;
+  --switch-off: rgba(255, 255, 255, .22);
+  --logo-filter: none;                   /* le logo est blanc */
+}
+
+/* ---------- Thème clair ---------- */
+[data-theme='light'] {
+  --bg: #F2F2F4;
+  --fg: #111113;
+  --text-secondary: #3A3A3C;
+  --text-muted: #5F5F64;
+  --nav-link: #3A3A3C;
+  --accent-text: #8A5A00;               /* le jaune n'est pas lisible en texte sur fond clair */
+  --line: rgba(0, 0, 0, .08);
+  --glass: rgba(255, 255, 255, .55);
+  --glass-strong: rgba(255, 255, 255, .80);
+  --glass-border: rgba(255, 255, 255, .75);
+  --glass-highlight: rgba(255, 255, 255, .95);
+  --shadow: rgba(17, 17, 19, .10);
+  --field: rgba(17, 17, 19, .06);
+  --field-border: rgba(17, 17, 19, .12);
+  --placeholder-bg: #E3E3E8;
+  --placeholder-fg: #5F5F64;
+  --switch-off: rgba(17, 17, 19, .20);
+  --logo-filter: invert(1);              /* logo blanc → noir */
+}
+
+/* ---------- Recette du verre, à réutiliser ---------- */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 60px var(--shadow);
+}
+/* Verre plus opaque : obligatoire quand du texte passe au-dessus d'une forme jaune ou verte */
+.glass--strong {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(130%);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(130%);
+}
+
+/* ---------- Accessibilité du mouvement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

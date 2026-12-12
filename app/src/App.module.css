@@ -1,0 +1,38 @@
+/**
+ * App.module.css — Styles de la page de contrôle temporaire (phase 1).
+ * Utilise uniquement les variables de tokens.css.
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  min-height: 100vh;
+}
+
+/* Surtitre : Inter 600, 13px, majuscules, couleur accent */
+.eyebrow {
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(56px, 10vw, 160px);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.dot {
+  color: var(--accent-text);
+}
+
+.card {
+  max-width: 560px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
