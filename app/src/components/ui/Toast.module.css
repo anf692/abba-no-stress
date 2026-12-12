@@ -15,9 +15,9 @@
   animation: toastIn var(--duration-fast) var(--ease-out);
 }
 
-/* Erreur : un liseré rouge pour la distinguer d'une confirmation */
+/* Erreur : un contour rouge, comme un champ invalide */
 .error {
-  border-left: 4px solid var(--color-red);
+  border-color: var(--color-red);
 }
 
 @keyframes toastIn {
