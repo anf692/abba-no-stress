@@ -93,7 +93,9 @@
     "site": "Le site",
     "follow": "Suivre Abba",
     "contact": "Contact",
-    "top": "Haut de page"
+    "top": "Haut de page",
+    "emailMissing": "E-mail : —",
+    "whatsappMissing": "WhatsApp : —"
   },
   "common": {
     "loading": "Chargement…",

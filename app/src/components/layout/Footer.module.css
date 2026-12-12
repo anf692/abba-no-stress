@@ -76,7 +76,8 @@
   transition: color 0.25s;
 }
 
-.link:hover {
+/* Seuls les vrais liens réagissent au survol (pas les textes sans adresse) */
+a.link:hover {
   color: var(--fg);
   opacity: 1;
 }

@@ -1,6 +1,7 @@
 // Footer.jsx — Pied de page : logo, phrase, bouton, colonnes de liens,
 // grand nom « Abba No Stress. » sur toute la largeur, puis copyright et « Haut de page ».
-// Une colonne sans aucun lien connu (réseaux, contacts encore à null) n'est pas affichée.
+// Les 3 colonnes sont toujours affichées, comme sur la maquette. Rien n'est inventé :
+// un réseau sans adresse est écrit sans lien, un contact à null affiche « — ».
 import { useLanguage } from '../../contexts/LanguageContext.jsx'
 import { mailtoUrl, whatsappUrl } from '../../utils/security.js'
 import Button from '../ui/Button.jsx'
@@ -12,7 +13,7 @@ import { useReveal } from '../../hooks/useReveal.js'
 export default function Footer({ site }) {
   const { t, pick } = useLanguage()
   const reveal = useReveal()
-  const socials = (site?.socials ?? []).filter((social) => social.url)
+  const socials = site?.socials ?? []
   const email = mailtoUrl(site?.contact.email)
   const whatsapp = whatsappUrl(site?.contact.whatsapp)
 
@@ -37,25 +38,38 @@ export default function Footer({ site }) {
             ))}
           </nav>
 
-          {socials.length > 0 && (
+          {/* Ces deux colonnes attendent les données du site (pas de « — » pendant le chargement) */}
+          {site && (
             <div className={styles.column}>
               <span className={styles.title}>{t('footer.follow')}</span>
-              {socials.map((social) => (
-                <a key={social.platform} href={social.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                  {social.label}
-                </a>
-              ))}
+              {socials.map((social) =>
+                social.url ? (
+                  <a key={social.platform} href={social.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                    {social.label}
+                  </a>
+                ) : (
+                  <span key={social.platform} className={styles.link}>
+                    {social.label}
+                  </span>
+                ),
+              )}
             </div>
           )}
 
-          {(email || whatsapp) && (
+          {site && (
             <div className={styles.column}>
               <span className={styles.title}>{t('footer.contact')}</span>
-              {email && <a href={email} className={styles.link}>{site.contact.email}</a>}
-              {whatsapp && (
+              {email ? (
+                <a href={email} className={styles.link}>{site.contact.email}</a>
+              ) : (
+                <span className={styles.link}>{t('footer.emailMissing')}</span>
+              )}
+              {whatsapp ? (
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={styles.link}>
                   {site.contact.whatsapp}
                 </a>
+              ) : (
+                <span className={styles.link}>{t('footer.whatsappMissing')}</span>
               )}
             </div>
           )}

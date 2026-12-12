@@ -93,7 +93,9 @@
     "site": "Site",
     "follow": "Follow Abba",
     "contact": "Contact",
-    "top": "Back to top"
+    "top": "Back to top",
+    "emailMissing": "Email: —",
+    "whatsappMissing": "WhatsApp: —"
   },
   "common": {
     "loading": "Loading…",
