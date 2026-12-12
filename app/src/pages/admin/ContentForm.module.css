@@ -69,3 +69,13 @@
   font-size: 15px;
   color: var(--text-secondary);
 }
+
+.socialInput[aria-invalid='true'] {
+  border-color: var(--color-red);
+}
+
+/* Message sous un lien de réseau : aligné sur le champ, après l'icône */
+.socialError {
+  margin-top: 6px;
+  padding-left: 50px;
+}

@@ -65,14 +65,32 @@ const VIDEO_SITES = {
 }
 
 export function videoPlatform(url) {
+  const found = Object.entries(VIDEO_SITES).find(([, sites]) => isHttpsOn(url, sites))
+  return found ? found[0] : null
+}
+
+// Vrai si le lien est en https et mène à l'un des sites donnés.
+// "www.youtube.com" et "m.youtube.com" comptent comme "youtube.com" ; "youtube.com.pirate.net" non.
+export function isHttpsOn(url, sites) {
   try {
     const { protocol, hostname } = new URL(String(url ?? '').trim())
-    if (protocol !== 'https:') return null
-    // "www.youtube.com" et "m.youtube.com" comptent comme "youtube.com"
-    const matches = (site) => hostname === site || hostname.endsWith(`.${site}`)
-    const found = Object.entries(VIDEO_SITES).find(([, sites]) => sites.some(matches))
-    return found ? found[0] : null
+    if (protocol !== 'https:') return false
+    return sites.some((site) => hostname === site || hostname.endsWith(`.${site}`))
   } catch {
-    return null
+    return false
   }
+}
+
+// Images acceptées dans le back-office : extension → type MIME.
+// Pas de SVG : un SVG peut contenir du script.
+const IMAGE_TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
+
+// Vérifie un fichier avant l'envoi : extension ET type MIME autorisés, taille maximum (en Mo).
+// Renvoie null si le fichier convient, sinon une clé de message ('errors.fileType'…).
+export function checkFile(file, maxMegabytes) {
+  if (!file) return 'errors.required'
+  const extension = file.name.split('.').pop().toLowerCase()
+  if (!IMAGE_TYPES[extension] || IMAGE_TYPES[extension] !== file.type) return 'errors.fileType'
+  if (file.size > maxMegabytes * 1024 * 1024) return 'errors.fileSize'
+  return null
 }

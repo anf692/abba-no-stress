@@ -87,7 +87,19 @@
     "url": "Saisissez un lien valide commençant par https://",
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
     "generic": "Une erreur est survenue. Réessayez dans un instant.",
-    "tooMany": "Trop de tentatives. Réessayez plus tard."
+    "tooMany": "Trop de tentatives. Réessayez plus tard.",
+    "subject": "Choisissez l’objet de votre demande.",
+    "phone": "Saisissez un numéro valide (8 à 15 chiffres, + facultatif).",
+    "email": "Saisissez une adresse e-mail valide.",
+    "date": "Saisissez une date valide.",
+    "datePast": "Cette date est déjà passée.",
+    "time": "Saisissez une heure au format HH:MM.",
+    "price": "Saisissez un nombre entier entre 0 et 10 000 000.",
+    "videoUrl": "Ce lien ne vient pas d’une plateforme reconnue (YouTube, TikTok, Instagram, Facebook, Snapchat).",
+    "socialUrl": "Le lien doit commencer par https:// et mener à {network}.",
+    "fileType": "Format refusé : JPG, PNG ou WebP uniquement.",
+    "fileSize": "Fichier trop lourd : {max} Mo maximum.",
+    "tooManyFiles": "{max} fichiers maximum par envoi."
   },
   "footer": {
     "site": "Le site",
@@ -139,7 +151,8 @@
       "submit": "Se connecter",
       "sending": "Connexion…",
       "error": "Identifiant ou mot de passe incorrect.",
-      "back": "Retour au site"
+      "back": "Retour au site",
+      "wait": "Trop d’essais. Réessayez dans {seconds} s"
     },
     "dashboard": {
       "hello": "Bonjour {name}",
@@ -190,13 +203,12 @@
       "draft": "Brouillon",
       "empty": "Aucun événement pour le moment.",
       "poster": "Affiche",
-      "posterHint": "JPG ou PNG, format portrait.",
+      "posterHint": "JPG, PNG ou WebP, 5 Mo maximum, format portrait.",
       "changePoster": "Changer l’affiche",
       "addPoster": "Ajouter une affiche",
       "posterLater": "Enregistrez d’abord l’événement pour ajouter son affiche.",
       "posterSaved": "Affiche envoyée.",
       "eventTitle": "Titre",
-      "subtitle": "Sous-titre",
       "date": "Date",
       "time": "Heure",
       "venue": "Lieu",
@@ -211,7 +223,9 @@
       "saving": "Enregistrement…",
       "saved": "Événement enregistré.",
       "created": "Événement créé.",
-      "deleted": "Événement supprimé."
+      "deleted": "Événement supprimé.",
+      "subtitleFr": "Sous-titre (FR)",
+      "subtitleEn": "Sous-titre (EN)"
     },
     "media": {
       "kicker": "Vidéos, photos et logos du site",
@@ -224,21 +238,21 @@
       "videoPlaceholder": "Coller un lien YouTube, TikTok, Instagram…",
       "add": "Ajouter",
       "newVideo": "Nouvelle vidéo",
-      "unknownPlatform": "Ce lien ne vient pas d’une plateforme reconnue (YouTube, TikTok, Instagram, Facebook, Snapchat).",
       "videoAdded": "Vidéo ajoutée.",
       "showVideo": "Afficher « {title} » sur le site",
       "shown": "Vidéo affichée sur le site.",
       "hidden": "Vidéo masquée.",
       "noVideos": "Aucune vidéo pour le moment.",
       "addPhotos": "Ajouter des photos",
-      "photosHint": "JPG, PNG ou WebP.",
+      "photosHint": "JPG, PNG ou WebP, 8 Mo et 20 photos maximum.",
       "photosAdded": "{count} photo(s) ajoutée(s).",
       "noPhotos": "Aucune photo pour le moment.",
       "partnerName": "Nom du partenaire",
-      "partnerLogo": "Logo (JPG, PNG ou WebP)",
+      "partnerLogo": "Logo (JPG, PNG ou WebP, 2 Mo maximum)",
       "addPartner": "Ajouter le partenaire",
       "partnerAdded": "Partenaire ajouté.",
-      "noPartners": "Aucun partenaire pour le moment."
+      "noPartners": "Aucun partenaire pour le moment.",
+      "fileRefused": "« {name} » : {reason}"
     },
     "content": {
       "kicker": "Textes, contacts et réseaux affichés sur le site",
@@ -258,7 +272,8 @@
       "preview": "Aperçu",
       "save": "Enregistrer",
       "saving": "Enregistrement…",
-      "saved": "Contenus du site enregistrés."
+      "saved": "Contenus du site enregistrés.",
+      "counterOver": "{count} caractères : plus long que les {max} conseillés."
     }
   }
 }

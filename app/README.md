@@ -74,7 +74,9 @@ src/
 ├── hooks/
 │   ├── useApi.js            { data, isLoading, error, reload } pour un chargement
 │   ├── useCountdown.js      Jours, heures, minutes, secondes avant une date
-│   └── useReveal.js         Fait apparaître un bloc quand il entre à l'écran
+│   ├── useReveal.js         Fait apparaître un bloc quand il entre à l'écran
+│   ├── useForm.js           Valeurs et erreurs d'un formulaire (vérification à la sortie du champ et à l'envoi)
+│   └── useCooldown.js       Compte à rebours qui bloque un bouton (30 s après un contact, 60 s après 5 échecs de connexion)
 ├── contexts/
 │   ├── ThemeContext.jsx     Sombre / clair, posé sur <html data-theme>
 │   ├── LanguageContext.jsx  FR / EN : t('cle') pour l'interface, pick({ fr, en }) pour l'API
@@ -94,9 +96,11 @@ src/
 │                            LoginPage, DashboardPage (+ LatestRequests, SiteSections),
 │                            RequestsPage (+ RequestDetail), AgendaPage (+ EventForm, PosterPicker,
 │                            eventFormValues.js), MediaPage (+ VideosTab, PhotosTab, PartnersTab),
-│                            ContentPage (+ ContentForm), AdminPage.module.css (styles partagés)
+│                            ContentPage (+ ContentForm, SocialLinks), AdminPage.module.css (styles partagés)
 ├── utils/
-│   ├── security.js          safeUrl(), whatsappUrl(), youtubeEmbedUrl(), mailtoUrl(), videoPlatform()
+│   ├── security.js          safeUrl(), whatsappUrl(), youtubeEmbedUrl(), mailtoUrl(), videoPlatform(),
+│   │                        checkFile() (type et taille des images, jamais de SVG)
+│   ├── validators.js        Règles des formulaires : une fonction par règle, LIMITS pour les longueurs
 │   ├── format.js            Dates et heures (Dakar), prix en F CFA, numéros de téléphone
 │   └── storage.js           Mémorise le thème et la langue
 └── styles/                  tokens.css (variables de design), global.css,
@@ -117,7 +121,31 @@ Identifiant de démonstration : `abba`, avec n'importe quel mot de passe non vid
 
 Écrans : **Accueil** (chiffres clés, dernières demandes, actions rapides, sections du site à afficher ou masquer), **Demandes** (filtres, détail, réponse WhatsApp ou e-mail, marquer comme traitée), **Agenda** (créer, modifier, supprimer un événement, changer l'affiche), **Médias** (vidéos par lien, photos, logos partenaires), **Contenus du site** (textes FR/EN, contacts, réseaux sociaux).
 
-En mode mock, les changements durent jusqu'au rechargement, et les images envoyées ne sont pas gardées.
+En mode mock, les changements durent jusqu'au rechargement, et les images envoyées ne sont pas gardées (l'affiche d'un événement s'affiche quand même en aperçu).
+
+## Validation et sécurité
+
+Règles complètes : `07-regles/VALIDATION.md` et `07-regles/SECURITE-FRONTEND.md`. La validation du frontend **guide** l'utilisateur ; Django revérifie tout.
+
+- Chaque règle est une fonction de `utils/validators.js` qui renvoie `null` (valide) ou une clé de message (`'errors.required'`…).
+- `useForm` vérifie un champ quand on le quitte, puis à chaque frappe tant qu'il est en erreur, et tous les champs à l'envoi ; le focus va sur le premier champ en erreur. L'erreur s'affiche sous le champ (`aria-describedby`, `aria-invalid`).
+- Les erreurs 400 de Django (`{ "full_name": ["…"] }`) s'affichent sous le bon champ.
+- Formulaire de contact : champ piège caché, bouton bloqué pendant l'envoi puis 30 s.
+- Connexion : message vague (« Identifiant ou mot de passe incorrect »), bouton bloqué 60 s après 5 échecs.
+- Fichiers : JPG, PNG ou WebP seulement (extension **et** type vérifiés) ; affiche 5 Mo, photo 8 Mo (20 par envoi), logo 2 Mo.
+
+Liste de contrôle avant une livraison :
+
+```bash
+grep -rn "dangerouslySetInnerHTML\|innerHTML\|eval(" src/   # ne doit rien renvoyer
+npm audit                                                     # aucune faille haute ou critique
+```
+
+- [x] Chaque `href`/`src` venant de l'API passe par `safeUrl` (dans les mappers)
+- [x] Aucun jeton ni donnée personnelle dans le stockage du navigateur (seulement thème et langue)
+- [x] En-tête `X-CSRFToken` sur POST, PATCH et DELETE (`httpClient.js`)
+- [x] Tous les formulaires valident, limitent la longueur et bloquent le double envoi
+- [ ] `VITE_USE_MOCKS=false` dans le `.env` de production
 
 ## Avancement
 
@@ -127,5 +155,5 @@ En mode mock, les changements durent jusqu'au rechargement, et les images envoy�
 - [x] Phase 4 — Site public
 - [x] Phase 5 — Mouvement
 - [x] Phase 6 — Back-office
-- [ ] Phase 7 — Validation et sécurité
+- [x] Phase 7 — Validation et sécurité
 - [ ] Phase 8 — Finition

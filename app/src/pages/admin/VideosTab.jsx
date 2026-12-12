@@ -9,19 +9,24 @@ import Loader from '../../components/ui/Loader.jsx'
 import Toggle from '../../components/ui/Toggle.jsx'
 import { useLanguage } from '../../contexts/LanguageContext.jsx'
 import { useApi } from '../../hooks/useApi.js'
+import { useForm } from '../../hooks/useForm.js'
 import { addVideo, getAdminVideos, updateVideo } from '../../services/adminService.js'
 import { videoPlatform } from '../../utils/security.js'
+import { LIMITS, clean, validateVideoUrl } from '../../utils/validators.js'
 import page from './AdminPage.module.css'
 import styles from './MediaPage.module.css'
 
 // Nom affiché de chaque plateforme
 const PLATFORM_NAMES = { youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', snapchat: 'Snapchat' }
+const RULES = { url: validateVideoUrl }
+const FORM_LIMITS = { url: LIMITS.link }
 
 export default function VideosTab({ tabs, notify }) {
   const { t, pick } = useLanguage()
   const { data: videos, isLoading, error, reload } = useApi(getAdminVideos)
-  const [url, setUrl] = useState('')
-  const [urlError, setUrlError] = useState('')
+  const form = useForm({ url: '' }, RULES, FORM_LIMITS)
+  // Champ simple (pas un Field) : l'erreur s'affiche à part, sous le formulaire
+  const { error: urlError, ...urlField } = form.bind('url')
   const [isSending, setIsSending] = useState(false)
 
   // « TFM · YouTube » ; le nom de la plateforme n'est pas répété s'il est déjà la légende
@@ -33,17 +38,13 @@ export default function VideosTab({ tabs, notify }) {
 
   async function handleAdd(submitEvent) {
     submitEvent.preventDefault()
-    const platform = videoPlatform(url)
-    if (!platform) {
-      setUrlError(t('admin.media.unknownPlatform'))
-      return
-    }
-    setUrlError('')
+    if (isSending || form.validate().length > 0) return
+    const url = clean(form.values.url)
     setIsSending(true)
     try {
-      await addVideo({ title: t('admin.media.newVideo'), url: url.trim(), platform })
+      await addVideo({ title: t('admin.media.newVideo'), url, platform: videoPlatform(url) })
       notify(t('admin.media.videoAdded'))
-      setUrl('')
+      form.reset()
       reload()
     } catch (apiError) {
       notify(t(apiError.message), 'error')
@@ -66,7 +67,7 @@ export default function VideosTab({ tabs, notify }) {
     <>
       <div className={styles.toolbar}>
         {tabs}
-        <form className={styles.linkForm} onSubmit={handleAdd} noValidate>
+        <form ref={form.ref} className={styles.linkForm} onSubmit={handleAdd} noValidate>
           <label htmlFor="video-url" className="visually-hidden">
             {t('admin.media.videoUrl')}
           </label>
@@ -75,17 +76,15 @@ export default function VideosTab({ tabs, notify }) {
             type="url"
             className={styles.input}
             placeholder={t('admin.media.videoPlaceholder')}
-            value={url}
-            maxLength={500}
+            {...urlField}
             aria-invalid={urlError ? 'true' : undefined}
             aria-describedby={urlError ? 'video-url-error' : undefined}
-            onChange={(changeEvent) => setUrl(changeEvent.target.value)}
           />
           <Button type="submit" className={page.adminButton} disabled={isSending}>
             {t('admin.media.add')}
           </Button>
           {urlError && (
-            <p id="video-url-error" className={styles.error}>
+            <p id="video-url-error" className={page.fieldError}>
               {urlError}
             </p>
           )}

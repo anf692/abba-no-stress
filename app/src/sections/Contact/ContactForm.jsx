@@ -1,56 +1,79 @@
 // ContactForm.jsx — Formulaire de demande : sujet, nom, téléphone ou e-mail, message.
-// Les erreurs renvoyées par l'API (400) s'affichent sous le bon champ.
-// La validation avant envoi et le délai de 30 s entre deux envois arrivent en phase 7.
+// Vérifié avant l'envoi (validators.js) ; les erreurs renvoyées par l'API (400) s'affichent sous le bon champ.
+// Anti-spam : champ piège caché, bouton bloqué pendant l'envoi puis 30 s après un succès.
 import { useState } from 'react'
 import Field from '../../components/ui/Field.jsx'
 import { useLanguage } from '../../contexts/LanguageContext.jsx'
-import { sendContactRequest } from '../../services/publicService.js'
-import styles from './Contact.module.css'
+import { useCooldown } from '../../hooks/useCooldown.js'
+import { useForm } from '../../hooks/useForm.js'
 import { useReveal } from '../../hooks/useReveal.js'
+import { sendContactRequest } from '../../services/publicService.js'
+import { LIMITS, clean, validateMessage, validateName, validateReach, validateSubject } from '../../utils/validators.js'
+import styles from './Contact.module.css'
 
 const SUBJECTS = ['event', 'collab', 'press', 'other']
-const EMPTY_FORM = { fullName: '', reach: '', message: '', website: '' }
-const MESSAGE_MAX = 1000
+const EMPTY_FORM = { fullName: '', reach: '', message: '' }
+const RULES = { fullName: validateName, reach: validateReach, message: validateMessage }
+const COOLDOWN_SECONDS = 30
 
 export default function ContactForm({ subject, onSubjectChange }) {
   const { t } = useLanguage()
   const reveal = useReveal()
-  const [form, setForm] = useState(EMPTY_FORM)
+  const form = useForm(EMPTY_FORM, RULES, LIMITS)
+  const cooldown = useCooldown()
+  const [website, setWebsite] = useState('') // champ piège
   const [status, setStatus] = useState('idle') // idle | sending | sent
-  const [fieldErrors, setFieldErrors] = useState({})
   const [formError, setFormError] = useState('')
 
-  // Met à jour un champ ; un nouveau message efface « Demande envoyée »
-  function updateField(name, value) {
-    setForm((current) => ({ ...current, [name]: value }))
-    if (status === 'sent') setStatus('idle')
+  // Le formulaire a deux usages de ref : l'apparition au défilement et le focus sur les erreurs
+  const setFormElement = (element) => {
+    reveal(element)
+    form.ref(element)
   }
+
+  // Un nouveau message efface « Demande envoyée »
+  const bind = (name) => ({
+    ...form.bind(name),
+    onChange: (event) => {
+      form.setValue(name, event.target.value)
+      if (status === 'sent') setStatus('idle')
+    },
+  })
 
   async function handleSubmit(event) {
     event.preventDefault()
-    setFieldErrors({})
     setFormError('')
+    if (status === 'sending' || cooldown.secondsLeft > 0) return
+    if (validateSubject(subject) || form.validate().length > 0) return
 
     // Champ piège rempli = robot : on n'envoie rien mais on affiche le succès
-    if (form.website) {
+    if (website) {
       setStatus('sent')
       return
     }
 
     setStatus('sending')
     try {
-      await sendContactRequest({ subject, ...form })
-      setForm(EMPTY_FORM)
+      const { fullName, reach, message } = form.values
+      await sendContactRequest({ subject, fullName: clean(fullName), reach: clean(reach), message: clean(message) })
+      form.reset()
       setStatus('sent')
+      cooldown.start(COOLDOWN_SECONDS)
     } catch (error) {
-      setFieldErrors(error.fieldErrors ?? {})
-      setFormError(error.fieldErrors?.non_field_errors || t(error.status === 400 ? 'contact.sendError' : error.message))
+      form.showServerErrors(error.fieldErrors)
+      const general = error.fieldErrors?.non_field_errors || error.fieldErrors?.detail
+      setFormError(general || t(error.status === 400 ? 'contact.sendError' : error.message))
       setStatus('idle')
     }
   }
 
+  // Texte du bouton : envoi en cours, délai d'attente, ou « Envoyer ma demande »
+  let buttonText = t('contact.send')
+  if (status === 'sending') buttonText = t('contact.sending')
+  else if (cooldown.secondsLeft > 0) buttonText = t('contact.wait', { seconds: cooldown.secondsLeft })
+
   return (
-    <form ref={reveal} className={`reveal glass glass--strong ${styles.form}`} onSubmit={handleSubmit} noValidate>
+    <form ref={setFormElement} className={`reveal glass glass--strong ${styles.form}`} onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.subjects}>
         <legend className={styles.legend}>{t('contact.subjectLabel')}</legend>
         <div className={styles.subjectList}>
@@ -68,38 +91,18 @@ export default function ContactForm({ subject, onSubjectChange }) {
         </div>
       </fieldset>
 
-      <Field
-        id="contact-name"
-        label={t('contact.fullName')}
-        autoComplete="name"
-        maxLength={80}
-        value={form.fullName}
-        onChange={(event) => updateField('fullName', event.target.value)}
-        error={fieldErrors.full_name}
-      />
-      <Field
-        id="contact-reach"
-        label={t('contact.reach')}
-        autoComplete="tel"
-        placeholder="+221 / @"
-        maxLength={254}
-        value={form.reach}
-        onChange={(event) => updateField('reach', event.target.value)}
-        error={fieldErrors.reach}
-      />
+      <Field id="contact-name" label={t('contact.fullName')} autoComplete="name" {...bind('fullName')} />
+      <Field id="contact-reach" label={t('contact.reach')} autoComplete="tel" placeholder="+221 / @" {...bind('reach')} />
       <Field
         id="contact-message"
         label={t('contact.message')}
         multiline
         rows={4}
         placeholder={t(`contact.placeholder.${subject}`)}
-        maxLength={MESSAGE_MAX}
-        value={form.message}
-        onChange={(event) => updateField('message', event.target.value)}
-        error={fieldErrors.message}
+        {...bind('message')}
       />
       <p className={styles.counter}>
-        {form.message.length} / {MESSAGE_MAX}
+        {form.values.message.length} / {LIMITS.message.max}
       </p>
 
       {/* Champ piège : invisible pour les humains, les robots le remplissent */}
@@ -109,8 +112,8 @@ export default function ContactForm({ subject, onSubjectChange }) {
           id="contact-website"
           tabIndex={-1}
           autoComplete="off"
-          value={form.website}
-          onChange={(event) => updateField('website', event.target.value)}
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
         />
       </div>
 
@@ -123,8 +126,8 @@ export default function ContactForm({ subject, onSubjectChange }) {
         {status === 'sent' ? t('contact.sent') : ''}
       </p>
 
-      <button type="submit" className={styles.submit} disabled={status === 'sending'}>
-        {status === 'sending' ? t('contact.sending') : t('contact.send')}
+      <button type="submit" className={styles.submit} disabled={status === 'sending' || cooldown.secondsLeft > 0}>
+        {buttonText}
       </button>
     </form>
   )

@@ -87,7 +87,19 @@
     "url": "Enter a valid link starting with https://",
     "network": "Connection failed. Check your network and try again.",
     "generic": "Something went wrong. Please try again shortly.",
-    "tooMany": "Too many attempts. Please try later."
+    "tooMany": "Too many attempts. Please try later.",
+    "subject": "Choose what your request is about.",
+    "phone": "Enter a valid number (8 to 15 digits, optional +).",
+    "email": "Enter a valid email address.",
+    "date": "Enter a valid date.",
+    "datePast": "This date has already passed.",
+    "time": "Enter a time in HH:MM format.",
+    "price": "Enter a whole number between 0 and 10,000,000.",
+    "videoUrl": "This link is not from a known platform (YouTube, TikTok, Instagram, Facebook, Snapchat).",
+    "socialUrl": "The link must start with https:// and lead to {network}.",
+    "fileType": "Format not allowed: JPG, PNG or WebP only.",
+    "fileSize": "File too large: {max} MB maximum.",
+    "tooManyFiles": "{max} files maximum per upload."
   },
   "footer": {
     "site": "Site",
@@ -139,7 +151,8 @@
       "submit": "Log in",
       "sending": "Logging in…",
       "error": "Wrong username or password.",
-      "back": "Back to the site"
+      "back": "Back to the site",
+      "wait": "Too many attempts. Try again in {seconds} s"
     },
     "dashboard": {
       "hello": "Hello {name}",
@@ -190,13 +203,12 @@
       "draft": "Draft",
       "empty": "No events yet.",
       "poster": "Poster",
-      "posterHint": "JPG or PNG, portrait format.",
+      "posterHint": "JPG, PNG or WebP, 5 MB maximum, portrait format.",
       "changePoster": "Change poster",
       "addPoster": "Add a poster",
       "posterLater": "Save the event first, then add its poster.",
       "posterSaved": "Poster uploaded.",
       "eventTitle": "Title",
-      "subtitle": "Subtitle",
       "date": "Date",
       "time": "Time",
       "venue": "Venue",
@@ -211,7 +223,9 @@
       "saving": "Saving…",
       "saved": "Event saved.",
       "created": "Event created.",
-      "deleted": "Event deleted."
+      "deleted": "Event deleted.",
+      "subtitleFr": "Subtitle (FR)",
+      "subtitleEn": "Subtitle (EN)"
     },
     "media": {
       "kicker": "Videos, photos and logos on the site",
@@ -224,21 +238,21 @@
       "videoPlaceholder": "Paste a YouTube, TikTok, Instagram… link",
       "add": "Add",
       "newVideo": "New video",
-      "unknownPlatform": "This link is not from a known platform (YouTube, TikTok, Instagram, Facebook, Snapchat).",
       "videoAdded": "Video added.",
       "showVideo": "Show “{title}” on the site",
       "shown": "Video shown on the site.",
       "hidden": "Video hidden.",
       "noVideos": "No videos yet.",
       "addPhotos": "Add photos",
-      "photosHint": "JPG, PNG or WebP.",
+      "photosHint": "JPG, PNG or WebP, 8 MB and 20 photos maximum.",
       "photosAdded": "{count} photo(s) added.",
       "noPhotos": "No photos yet.",
       "partnerName": "Partner name",
-      "partnerLogo": "Logo (JPG, PNG or WebP)",
+      "partnerLogo": "Logo (JPG, PNG or WebP, 2 MB maximum)",
       "addPartner": "Add the partner",
       "partnerAdded": "Partner added.",
-      "noPartners": "No partners yet."
+      "noPartners": "No partners yet.",
+      "fileRefused": "“{name}”: {reason}"
     },
     "content": {
       "kicker": "Texts, contacts and networks shown on the site",
@@ -258,7 +272,8 @@
       "preview": "Preview",
       "save": "Save",
       "saving": "Saving…",
-      "saved": "Site content saved."
+      "saved": "Site content saved.",
+      "counterOver": "{count} characters: longer than the recommended {max}."
     }
   }
 }
